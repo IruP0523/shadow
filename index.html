@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><title>英語シャドーイング教材</title>
-<meta name="claude:search" content="英語リスニングのシャドーイング練習ページ。大学入試レベルの語彙で書いた6本の英文（約3分の長文4本と1分前後の短文2本）を音声つきで収録し、1文リピート、速度変更、英文を隠すモード、和訳、発音と語彙のメモで練習する。黄色い画面に音声波形と再生ボタンが並ぶ、語学学習用プレーヤー。">
+<meta name="claude:search" content="英語リスニングのシャドーイング練習ページ。大学入試レベルの語彙で書いた6本の英文（約3分の長文4本と1分前後の短文2本）を音声つきで収録し、1文リピート、速度変更、英文を隠すモード、教材の追加、練習の記録、和訳、発音と語彙のメモで練習する。黄色い画面に音声波形と再生ボタンが並ぶ、語学学習用プレーヤー。">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
@@ -29,8 +29,8 @@ div.tabs{align-items:center;display:flex;gap:8px;overflow-x:auto;padding:12px 2p
 #wave{display:flex;align-items:center;gap:1px;height:110px;margin-top:12px;cursor:pointer;touch-action:manipulation}
 #wave i{flex:1;background:var(--ink);opacity:.35;border-radius:1px}#wave i.c{opacity:1;background:var(--hot)}#wave i.p{opacity:1}
 </style>
-<div class="top"><div class="w"><h1>シャドーイング教材</h1><div id="tabL" class="tabs" role="group" aria-label="長文"><b>長文</b></div><div id="tabS" class="tabs" role="group" aria-label="短文"><b>短文</b></div>
-<div id="en" lang="en"></div><p id="meta"></p><p id="intro"></p><div id="wave" aria-hidden="true"></div></div></div>
+<div class="top"><div class="w"><div class="hd"><h1>シャドーイング教材</h1><nav aria-label="画面"><button data-v="play">練習</button><button data-v="log">記録</button><button data-v="add">教材を追加</button></nav></div><div data-view="play"><div id="tabL" class="tabs" role="group" aria-label="長文"><b>長文</b></div><div id="tabS" class="tabs" role="group" aria-label="短文"><b>短文</b></div><div id="tabU" class="tabs" role="group" aria-label="自分の教材"><b>自分</b></div>
+<div id="en" lang="en"></div><p id="meta"></p><p id="intro"></p><div id="mine" class="row" hidden><button id="sync">文のタイミングを合わせる</button><button id="edit">編集</button><button id="del">削除</button></div><div id="wave" aria-hidden="true"></div></div></div></div>
 <style>
 .ctl{padding-block:22px 6px}.row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
 .row>b{flex:0 0 100%;font-size:14px;color:var(--sub)}#tip{margin:0 0 18px;font-weight:700}
@@ -44,10 +44,28 @@ div.tabs{align-items:center;display:flex;gap:8px;overflow-x:auto;padding:12px 2p
 .hideJ .j{display:none}
 .h{font-weight:700;font-size:15px;color:var(--hot);margin-bottom:4px}
 </style>
-<div class="w ctl"><div class="row" id="steps"><b>練習ステップ（押すと下の設定が切り替わります）</b></div><p id="tip"></p>
+<main data-view="play"><div class="w ctl"><div class="row" id="steps"><b>練習ステップ（押すと下の設定が切り替わります）</b></div><p id="tip"></p>
 <div class="row" id="rates"><b>速さ</b></div>
 <div class="row" id="opts"><b>表示とくり返し</b></div>
-<ol id="segs"></ol></div>
+<p id="jall" class="j" hidden></p><ol id="segs"></ol>
+<form id="done" class="card"><h2>練習を記録する</h2><p>手応えを選ぶと、日付と練習ステップも一緒に残ります。</p>
+<label for="memo">メモ（なくてもOK）</label><input id="memo" maxlength="200" placeholder="例：3文目でいつも遅れる" autocomplete="off">
+<div class="row"><button type="submit" value="3">すらすら言えた</button><button type="submit" value="2">まあまあ</button><button type="submit" value="1">まだ難しい</button></div><p id="dmsg" role="status"></p></form></div>
+<style>
+.hd{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}nav{display:flex;gap:6px}nav button{font-weight:700;padding:4px 12px}
+[hidden]{display:none!important}
+.card{border:2px solid var(--ink);border-radius:12px;padding:18px;margin-top:26px}.card h2{margin-bottom:4px}.card p{margin:0 0 12px;font-size:15px}.card .row{margin:14px 0 0}
+label{display:block;font-weight:700;font-size:15px;margin:16px 0 4px}label small{font-weight:400;color:var(--sub);font-size:13px}
+input,textarea,select{font:inherit;font-size:16px;width:100%;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:8px;padding:10px;min-height:44px}
+input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--hot)}
+.pri{background:var(--field);font-weight:700}#mine{margin:10px 0 0}
+.view{padding-block:26px 40px}.stat{display:grid;grid-template-columns:repeat(2,1fr);gap:18px 14px;margin-bottom:26px}.stat b{display:block;font-size:34px;line-height:1.1;font-weight:800}.stat span{font-size:14px;color:var(--sub)}
+@media(min-width:620px){.stat{grid-template-columns:repeat(4,1fr)}}
+#days{display:flex;gap:3px;align-items:flex-end;height:130px;border-bottom:2px solid var(--ink)}#days i{flex:1;background:var(--field);border-radius:3px 3px 0 0;min-height:0}#days i.t{background:var(--hot)}
+.ax{display:flex;justify-content:space-between;font-size:13px;color:var(--sub);margin-bottom:28px}
+#hist{list-style:none;margin:0 0 26px;padding:0}#hist li{border-top:1px solid var(--line);padding:12px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}#hist p{margin:0;font-size:14px;color:var(--sub);overflow-wrap:anywhere}#hist b{font-size:16px}
+.err{color:var(--hot);font-weight:700}
+</style>
 <style>
 .notes{display:grid;gap:28px;padding-block:32px 40px}@media(min-width:700px){.notes{grid-template-columns:1fr 1fr}}
 dl{margin:0}dt{font-weight:800;font-size:17px;border-top:1px solid var(--line);padding-top:10px}dd{margin:0 0 10px;color:var(--sub);font-size:15px}
@@ -58,8 +76,23 @@ dl{margin:0}dt{font-weight:800;font-size:17px;border-top:1px solid var(--line);p
 .bar button[aria-pressed=true]{background:var(--bg);color:var(--ink)}
 </style>
 <div class="w notes"><section><h2>声に出すときのコツ</h2><dl id="pron"></dl></section><section><h2>おさえる語句</h2><dl id="vocab"></dl></section></div>
-<div class="w foot">英文はすべてこの教材のために書いたものです。3はケインズ、4はミル、6はW. ジェームズの議論をもとに、現代の例を加えてやさしく書き直しています。音声はAIによる合成音声、和訳は学習用の訳です。</div>
-<div class="bar"><div><button id="prev">前の文</button><button id="play">再生</button><button id="next">次の文</button><button id="loop" aria-pressed="false">1文リピート</button></div></div>
+<div class="w foot">1〜6について：英文はすべてこの教材のために書いたものです。3はケインズ、4はミル、6はW. ジェームズの議論をもとに、現代の例を加えてやさしく書き直しています。音声はAIによる合成音声、和訳は学習用の訳です。</div>
+</main>
+<section class="w view" data-view="log" hidden><h2>練習の記録</h2><div class="stat" id="stat"></div>
+<b>この28日間の練習時間</b><div id="days" role="img"></div><div class="ax"><span id="d0"></span><span id="dm"></span><span>今日</span></div>
+<h2>履歴</h2><ol id="hist"></ol>
+<h2>バックアップ</h2><p>記録と追加した教材は、この端末のブラウザの中だけに保存されます。機種変更やデータ消去に備えて、ときどき保存してください。</p>
+<div class="row"><button id="exp">ファイルに保存</button><button id="impb">ファイルから戻す</button></div><input id="imp" type="file" accept=".json,application/json" hidden><p id="bmsg" role="status"></p></section>
+<section class="w view" data-view="add" hidden><h2 id="fh">教材を追加</h2>
+<form id="form" autocomplete="off"><label for="ft">タイトル</label><input id="ft" maxlength="80" required>
+<label for="fe">英文 <small>そのまま貼り付ければ、自動で1文ずつに分かれます。区切りを入れたい所には / と書けます</small></label><textarea id="fe" rows="9" lang="en" required></textarea>
+<label for="fj">和訳 <small>なくてもOK。英文と同じ文の数なら、1文ずつ横に並びます</small></label><textarea id="fj" rows="6"></textarea><p id="cnt" role="status"></p>
+<label for="fv">語句メモ <small>なくてもOK。1行に1つ、「assume = 思い込む」の形で</small></label><textarea id="fv" rows="3"></textarea>
+<label for="fa">音声ファイル <small>なければ、端末の読み上げ音声を使います</small></label><input id="fa" type="file" accept="audio/*,.mp3,.m4a,.wav"><p id="fan"></p>
+<label for="fl">読み上げの発音</label><select id="fl"><option value="en-US">アメリカ英語</option><option value="en-GB">イギリス英語</option></select>
+<div class="row" style="margin-top:20px"><button class="pri" type="submit">保存して練習する</button><button type="button" id="cancel">やめる</button></div><p id="fmsg" class="err" role="alert"></p></form></section>
+<div class="bar" id="syncbar" hidden><div style="grid-template-columns:1fr 2.4fr"><button id="sx">やめる</button><button id="tap" style="background:var(--field);color:var(--ink)">1文目が始まったらタップ</button></div></div>
+<div class="bar" id="bar"><div><button id="prev">前の文</button><button id="play">再生</button><button id="next">次の文</button><button id="loop" aria-pressed="false">1文リピート</button></div></div>
 <audio id="au" preload="auto"></audio>
 <script id="data" type="application/json">[
 {
@@ -2119,8 +2152,23 @@ dl{margin:0}dt{font-weight:800;font-size:17px;border-top:1px solid var(--line);p
 <script>
 {
 const D=JSON.parse(document.getElementById('data').textContent),$=i=>document.getElementById(i),au=$('au');
-const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let P=D[0],cur=0,rate=1,loop=false,gap=false,hideE=false,hideJ=true,wait=0,step=0;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const el=(t,x)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;return e};
+const LS={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}}};
+
+/* 保存場所: 追加した教材は IndexedDB、記録は localStorage */
+let dbp;
+const db=()=>dbp||=new Promise((ok,ng)=>{const q=indexedDB.open('shadow',1);q.onupgradeneeded=()=>{q.result.createObjectStore('items',{keyPath:'id'});q.result.createObjectStore('audio')};q.onsuccess=()=>ok(q.result);q.onerror=()=>ng(q.error)});
+const tx=async(s,m,f)=>{const d=await db();return new Promise((ok,ng)=>{const t=d.transaction(s,m),q=f(t.objectStore(s));t.oncomplete=()=>ok(q.result);t.onerror=t.onabort=()=>ng(t.error)})};
+let U=[];
+const all=()=>[...D,...U];
+let log=LS.get('shadow.log.v1',{time:{},done:[]});
+const saveLog=()=>LS.set('shadow.log.v1',log);
+const day=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+
+/* 状態 */
+let P=D[0],cur=0,rate=1,loop=false,gap=false,hideE=false,hideJ=false,wait=0,step=1,url='',loadNo=0;
+let utt=null,sync=null,editing=null,view='play';
 const S=[
  ['1 まず聞く',{hideE:1,hideJ:1,gap:0,rate:1},'英文を見ずに通しで1〜2回。だいたいの話の流れをつかみます。'],
  ['2 意味を確認',{hideE:0,hideJ:0,gap:0,rate:1},'英文と和訳を見比べ、構文と語句の疑問をなくします。'],
@@ -2128,56 +2176,228 @@ const S=[
  ['4 重ねる',{hideE:0,hideJ:1,gap:0,rate:.85},'英文を見ながら、音声にぴったり重ねて読みます。慣れたら等速に。'],
  ['5 シャドーイング',{hideE:1,hideJ:1,gap:0,rate:1},'英文を隠し、音声の少し後ろを影のように追いかけます。詰まる文は1文リピートで。']];
 const R=[.7,.85,1,1.15,1.3];
-S.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s[0];b.onclick=()=>{step=i;({rate}=s[1]);hideE=!!s[1].hideE;hideJ=!!s[1].hideJ;gap=!!s[1].gap;loop=false;ui()};$('steps').append(b)});
-R.forEach(r=>{const b=document.createElement('button');b.textContent=r+'倍';b.dataset.r=r;b.onclick=()=>{rate=r;ui()};$('rates').append(b)});
-[['英文を隠す',()=>hideE=!hideE],['和訳を出す',()=>hideJ=!hideJ],['1文ごとに間をあける',()=>gap=!gap]].forEach(o=>{const b=document.createElement('button');b.textContent=o[0];b.onclick=()=>{o[1]();ui()};$('opts').append(b)});
-const T=[];D.forEach((p,i)=>{const b=document.createElement('button');b.textContent=(i+1)+'. '+p.title;b.onclick=()=>load(i);T.push(b);$(p.d>120?'tabL':'tabS').append(b)});
+S.forEach((s,i)=>{const b=el('button',s[0]);b.onclick=()=>{step=i;({rate}=s[1]);hideE=!!s[1].hideE;hideJ=!!s[1].hideJ;gap=!!s[1].gap;loop=false;ui()};$('steps').append(b)});
+R.forEach(r=>{const b=el('button',r+'倍');b.dataset.r=r;b.onclick=()=>{rate=r;ui()};$('rates').append(b)});
+[['英文を隠す',()=>hideE=!hideE],['和訳を出す',()=>hideJ=!hideJ],['1文ごとに間をあける',()=>gap=!gap]].forEach(o=>{const b=el('button',o[0]);b.onclick=()=>{o[1]();ui()};$('opts').append(b)});
 const press=(b,v)=>b.setAttribute('aria-pressed',!!v);
+
+function tabs(){
+ for(const t of['tabL','tabS','tabU'])$(t).querySelectorAll('button').forEach(b=>b.remove());
+ D.forEach((p,i)=>tab($(p.d>120?'tabL':'tabS'),p,(i+1)+'. '+p.title));
+ U.forEach(p=>tab($('tabU'),p,p.title));
+ const a=el('button','＋ 追加');a.onclick=()=>openForm();$('tabU').append(a);
+}
+function tab(box,p,x){const b=el('button',x);b.dataset.id=p.id;press(b,p===P);b.onclick=()=>load(p);box.append(b)}
+
+/* 再生: 音声ファイルの教材は <audio>、それ以外は端末の読み上げ */
+const playing=()=>P.tts?!!utt:!au.paused;
 function ui(){
  au.playbackRate=au.defaultPlaybackRate=rate;
  $('segs').className=(hideE?'hideE ':'')+(hideJ?'hideJ':'');
+ $('jall').hidden=hideJ||!P.jall;
  [...$('steps').querySelectorAll('button')].forEach((b,i)=>press(b,i===step));$('tip').textContent=S[step][2];
  [...$('rates').querySelectorAll('button')].forEach(b=>press(b,+b.dataset.r===rate));
  const o=$('opts').querySelectorAll('button');press(o[0],hideE);press(o[1],!hideJ);press(o[2],gap);press($('loop'),loop);
- $('play').textContent=wait?'あなたの番':au.paused?'再生':'一時停止';
+ $('play').textContent=wait?'あなたの番':playing()?'一時停止':'再生';
 }
+const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
 function mark(scroll){
  [...$('segs').children].forEach((l,i)=>l.classList.toggle('on',i===cur));
- if(scroll){const r=$('segs').children[cur].getBoundingClientRect();if(r.top<0||r.bottom>innerHeight-90)$('segs').children[cur].scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+ if(P.tts)[...$('wave').children].forEach((b,i)=>b.className=i===cur?'c':i<cur?'p':'');
+ const l=$('segs').children[cur];
+ if(scroll&&l){const r=l.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight-90)l.scrollIntoView({block:'center',behavior:calm()})}
 }
-const go=()=>{const q=au.play();if(q)q.catch(()=>ui())};
+const plain=s=>s.replace(/\s+\/\s+/g,' ');
+function hush(){if(utt){utt=null;speechSynthesis.cancel()}}
+function speak(){
+ if(!('speechSynthesis' in window)){$('intro').textContent='このブラウザは読み上げに対応していません。音声ファイルをつけて保存し直してください。';return}
+ utt=null;speechSynthesis.cancel();
+ const u=new SpeechSynthesisUtterance(plain(P.seg[cur].e)),v=speechSynthesis.getVoices().filter(v=>v.lang.replace('_','-')===P.lang),t0=Date.now();
+ u.lang=P.lang;u.rate=rate;const best=v.find(x=>/premium|enhanced|natural|google/i.test(x.name))||v.find(x=>/samantha|daniel/i.test(x.name))||v[0];if(best)u.voice=best;
+ u.onend=()=>{if(utt===u){utt=null;segEnd((Date.now()-t0))}};
+ u.onerror=()=>{if(utt===u){utt=null;ui()}};
+ utt=u;speechSynthesis.speak(u);
+}
+function segEnd(ms){
+ const last=cur===P.seg.length-1;
+ if(last&&!loop){ui();finished();return}
+ const nx=loop?cur:cur+1;
+ if(gap){wait=setTimeout(()=>{wait=0;seek(nx,true)},ms*1.15+300);ui()}
+ else seek(nx,true);
+}
+function finished(){$('dmsg').textContent='最後まで終わりました。手応えを記録しましょう。';$('done').scrollIntoView({block:'center',behavior:calm()})}
+const go=()=>{if(P.tts)speak();else{const q=au.play();if(q)q.catch(()=>ui())}};
 function stopWait(){clearTimeout(wait);wait=0}
-function seek(i,play){stopWait();cur=Math.max(0,Math.min(P.seg.length-1,i));au.currentTime=Math.max(0,P.seg[cur].s-.05);mark(play);if(play)go();ui()}
-function load(i){
- stopWait();au.pause();P=D[i];cur=0;au.src=P.f;
- T.forEach((b,k)=>press(b,k===i));
- $('en').textContent=P.en;
- $('meta').textContent=[P.level,P.src,P.w+'語',Math.floor(P.d/60)+'分'+String(Math.round(P.d%60)).padStart(2,'0')+'秒',P.br?'英音':'米音'].join('　');
- $('intro').textContent=P.intro;
- $('wave').innerHTML=P.pk.map(v=>`<i style="height:${Math.max(4,v)}%"></i>`).join('');
- $('segs').innerHTML=P.seg.map((s,n)=>`<li data-n="${n+1}">${s.h?`<div class="h">${esc(s.h)}</div>`:""}<div class="e" lang="en"><span>${esc(s.e).replace(/ \/ /g,' <s>/</s> ').replace(/ --/g,' —')}</span></div><div class="j">${esc(s.j)}</div></li>`).join('');
+function halt(){stopWait();hush();au.pause()}
+function seek(i,play){stopWait();cur=Math.max(0,Math.min(P.seg.length-1,i));if(!P.tts)au.currentTime=Math.max(0,P.seg[cur].s-.05);else if(!play)hush();mark(play);if(play)go();ui()}
+
+const mmss=s=>Math.floor(s/60)+'分'+String(Math.round(s%60)).padStart(2,'0')+'秒';
+function count(){
+ const n=log.done.filter(x=>x.id===P.id),t=n[0];
+ return n.length?'　練習'+n.length+'回（前回 '+new Date(Math.max(...n.map(x=>x.t))).toLocaleDateString('ja-JP',{month:'numeric',day:'numeric'})+'）':'';
+}
+const meta=()=>$('meta').textContent=[P.level,P.src,P.w+'語',(P.tts?'約':'')+mmss(Math.round(P.d)),P.br?'英音':'米音'].filter(Boolean).join('　')+count();
+async function load(p){
+ const no=++loadNo;endSync();halt();P=p;cur=0;LS.set('shadow.last',p.id);
+ document.querySelectorAll('.tabs button[data-id]').forEach(b=>press(b,b.dataset.id===p.id));
+ $('en').textContent=P.en;meta();$('intro').textContent=P.intro||'';$('dmsg').textContent='';
+ $('mine').hidden=!P.own;$('sync').hidden=!!P.tts;$('del').textContent='削除';
+ const mx=Math.max(...P.seg.map(s=>s.e.length));
+ $('wave').innerHTML=P.pk?P.pk.map(v=>`<i style="height:${Math.max(4,+v)}%"></i>`).join(''):P.seg.map(s=>`<i style="height:${Math.max(12,s.e.length/mx*100)}%;flex:${s.e.length}"></i>`).join('');
+ $('jall').textContent=P.jall||'';
+ $('segs').innerHTML=P.seg.map((s,n)=>`<li data-n="${n+1}">${s.h?`<div class="h">${esc(s.h)}</div>`:""}<div class="e" lang="en"><span>${esc(s.e).replace(/\s+\/\s+/g,' <s>/</s> ').replace(/ --/g,' —')}</span></div>${s.j?`<div class="j">${esc(s.j)}</div>`:''}</li>`).join('');
  const nt=a=>a.map(x=>`<dt lang="en">${esc(x[0])}</dt><dd>${esc(x[1])}</dd>`).join('');
  $('pron').innerHTML=nt(P.pron);$('vocab').innerHTML=nt(P.vocab);
+ $('pron').parentNode.hidden=!P.pron.length;$('vocab').parentNode.hidden=!P.vocab.length;
  mark();ui();
+ if(url){URL.revokeObjectURL(url);url=''}
+ if(P.tts){au.removeAttribute('src');au.load()}
+ else if(P.own){try{const a=await tx('audio','readonly',s=>s.get(p.id));if(no!==loadNo)return;if(!a)throw 0;url=URL.createObjectURL(new Blob([a.buf],{type:a.type}));au.src=url}catch{if(no===loadNo)$('intro').textContent='音声ファイルを読み込めませんでした。編集から選び直してください。'}}
+ else au.src=P.f;
+ ui();
 }
-$('segs').onclick=e=>{const l=e.target.closest('li');if(l)seek([...$('segs').children].indexOf(l),true)};
-$('wave').onclick=e=>{const r=$('wave').getBoundingClientRect(),t=(e.clientX-r.left)/r.width*P.d;let i=P.seg.findIndex(s=>t<s.t);seek(i<0?P.seg.length-1:i,true)};
+$('segs').onclick=e=>{const l=e.target.closest('li');if(l&&!sync)seek([...$('segs').children].indexOf(l),true)};
+$('wave').onclick=e=>{if(sync)return;if(P.tts){const i=[...$('wave').children].indexOf(e.target);if(i>=0)seek(i,true);return}
+ const r=$('wave').getBoundingClientRect(),t=(e.clientX-r.left)/r.width*P.d;let i=P.seg.findIndex(s=>t<s.t);seek(i<0?P.seg.length-1:i,true)};
 $('prev').onclick=()=>seek(cur-1,true);$('next').onclick=()=>seek(cur+1,true);
 $('loop').onclick=()=>{loop=!loop;ui()};
-$('play').onclick=()=>{if(wait){stopWait();ui()}else if(!au.paused)au.pause();else{if(au.ended||au.currentTime>=P.d-.3){seek(0,true)}else go()}};
-au.onplay=au.onpause=au.onended=()=>ui();
+$('play').onclick=()=>{
+ if(wait){stopWait();ui();return}
+ if(P.tts){if(utt){hush();ui()}else{speak();mark(true);ui()}return}
+ if(!au.paused)au.pause();else if(au.ended||au.currentTime>=P.seg[P.seg.length-1].t)seek(0,true);else go()};
+au.onplay=au.onpause=()=>ui();
+au.onended=()=>{if(sync){endSync(true);return}if(!P.tts&&!wait&&cur===P.seg.length-1){if(loop)segEnd((P.seg[cur].t-P.seg[cur].s)/rate*1000);else{ui();finished()}}};
 setInterval(()=>{
- const t=au.currentTime,n=P.pk.length,b=$('wave').children,s=P.seg[cur];
- for(let i=0;i<n;i++){const x=(i+.5)/n*P.d;b[i].className=x>=s.s&&x<=s.t?'c':x<t?'p':''}
- if(au.paused||wait)return;
+ if(P.tts||!P.pk&&sync)return;
+ const t=au.currentTime,b=$('wave').children,n=b.length,s=P.seg[cur];
+ if(P.pk)for(let i=0;i<n;i++){const x=(i+.5)/n*P.d;b[i].className=!sync&&x>=s.s&&x<=s.t?'c':x<t?'p':''}
+ if(au.paused||wait||sync)return;
  if(t>=s.t+.05){
-  const last=cur===P.seg.length-1,nx=loop?cur:cur+1;
-  if(gap){if(last&&!loop){au.pause();return}
-   au.pause();wait=setTimeout(()=>{wait=0;seek(nx,true)},(s.t-s.s)/rate*1150+300);ui()}
-  else if(loop)seek(cur,true);
-  else if(!last&&t>=P.seg[nx].s-.05){cur=nx;mark(true)}
+  const last=cur===P.seg.length-1;
+  if(gap||loop){if(last&&!loop){au.pause();finished();return}if(gap)au.pause();segEnd((s.t-s.s)/rate*1000)}
+  else if(!last&&t>=P.seg[cur+1].s-.05){cur++;mark(true)}
  }
 },50);
-load(0);S[0]&&(hideE=false);step=1;hideJ=false;ui();
+
+/* 練習時間は再生中だけ数える */
+let tick=0;
+setInterval(()=>{if(sync||!(playing()||wait))return;const d=log.time[day()]||={};d[P.id]=(d[P.id]||0)+1;if(++tick%5===0)saveLog()},1000);
+addEventListener('pagehide',saveLog);document.addEventListener('visibilitychange',()=>{if(document.hidden)saveLog()});
+const RT={3:'すらすら言えた',2:'まあまあ',1:'まだ難しい'};
+$('done').onsubmit=e=>{e.preventDefault();const r=+(e.submitter?.value||2);
+ log.done.push({t:Date.now(),id:P.id,title:P.title,step:S[step][0].slice(2),rate,r,m:$('memo').value.trim()});
+ const ok=saveLog();$('memo').value='';meta();$('dmsg').textContent=ok?'記録しました（'+RT[r]+'）。':'保存できませんでした。ブラウザのプライベートモードや空き容量を確認してください。'};
+
+/* 記録画面 */
+function drawLog(){
+ const sec=k=>Object.values(log.time[k]||{}).reduce((a,b)=>a+b,0),act=new Set([...Object.keys(log.time).filter(k=>sec(k)>0),...log.done.map(x=>day(new Date(x.t)))]);
+ const d=new Date();d.setHours(12,0,0,0);const back=n=>{const x=new Date(d);x.setDate(x.getDate()-n);return x};
+ let st=0,i=act.has(day(d))?0:1;while(act.has(day(back(i)))){st++;i++}
+ const tot=Object.keys(log.time).reduce((a,k)=>a+sec(k),0),f=s=>s<60?s+'秒':s<3600?Math.floor(s/60)+'分':(s/3600).toFixed(1)+'時間';
+ $('stat').innerHTML=[[st+'日','連続'],[f(sec(day(d))),'今日の練習'],[f(tot),'累計の練習'],[log.done.length+'回','記録した回数']].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+ const v=[...Array(28)].map((_,n)=>sec(day(back(27-n)))),m=Math.max(60,...v);
+ $('days').innerHTML=v.map((s,n)=>`<i class="${n===27?'t':''}" style="height:${s?Math.max(3,s/m*100):0}%"></i>`).join('');
+ $('days').setAttribute('aria-label','28日間の合計 '+f(v.reduce((a,b)=>a+b,0))+'、最も多い日 '+f(Math.max(...v)));
+ const md=x=>(x.getMonth()+1)+'/'+x.getDate();$('d0').textContent=md(back(27));$('dm').textContent='一番多い日 '+f(Math.max(...v));
+ $('hist').replaceChildren(...[...log.done].sort((a,b)=>b.t-a.t).slice(0,100).map(x=>{
+  const l=el('li'),a=el('div'),b=el('button','消す');a.append(el('b',x.title),el('p',new Date(x.t).toLocaleString('ja-JP',{month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'})+'　'+x.step+'　'+x.rate+'倍　'+(RT[x.r]||'')));
+  if(x.m)a.append(el('p',x.m));b.onclick=()=>{if(b.dataset.y){log.done=log.done.filter(y=>y!==x);saveLog();drawLog()}else{b.dataset.y=1;b.textContent='本当に消す'}};l.append(a,b);return l}));
+ if(!log.done.length)$('hist').append(el('li','まだ記録がありません。練習画面の一番下にある「練習を記録する」から残せます。'));
+}
+
+/* 教材の追加 */
+function sents(t){
+ const out=[];
+ t.replace(/\r/g,'').split(/\n\s*\n/).forEach(p=>{p=p.replace(/\s+/g,' ').trim();if(!p)return;
+  let hold='';p.replace(/([.!?]["'”’)]*)\s+(?=(?:\/\s+)?["'“‘(]?[A-Z0-9])/g,'$1\n').split('\n').forEach(s=>{s=hold?hold+' '+s:s;hold='';if(/\b(?:Mr|Mrs|Ms|Dr|Prof|St|vs|No|[A-Z])\.$/.test(s))hold=s;else out.push(s)});if(hold)out.push(hold)});
+ return out.map(s=>s.replace(/^\/\s+|\s+\/$/g,''));
+}
+const sentJ=t=>t.replace(/([。！？][」』）]*)/g,'$1\n').split('\n').map(s=>s.trim()).filter(Boolean);
+const words=s=>plain(s).split(/\s+/).filter(x=>/[A-Za-z0-9]/.test(x)).length;
+function cnt(){const e=sents($('fe').value).length,j=sentJ($('fj').value).length;$('cnt').textContent=!e?'':!j?`英文は${e}文です。`:e===j?`英文も和訳も${e}文。1文ずつ並べて表示します。`:`英文${e}文、和訳${j}文で数が違います。このままだと和訳は本文の上にまとめて表示します。`}
+$('fe').oninput=$('fj').oninput=cnt;
+function openForm(p){
+ editing=p||null;$('form').reset();$('fmsg').textContent='';$('fan').textContent='';$('fh').textContent=p?'教材を編集':'教材を追加';
+ if(p){$('ft').value=p.title;$('fe').value=p.raw.e;$('fj').value=p.raw.j;$('fv').value=p.raw.v;$('fl').value=p.lang;$('fan').textContent=p.tts?'':'今の音声をそのまま使います。変えるときだけ選んでください。'}
+ cnt();show('add',true);
+}
+async function peaks(buf){
+ const A=window.AudioContext||window.webkitAudioContext,c=new A();
+ try{const b=await new Promise((ok,ng)=>{const q=c.decodeAudioData(buf.slice(0),ok,ng);if(q&&q.catch)q.catch(ng)}),x=b.getChannelData(0),n=160,k=Math.floor(x.length/n),v=[];
+  for(let i=0;i<n;i++){let m=0;for(let j=i*k;j<(i+1)*k;j+=8){const a=Math.abs(x[j]);if(a>m)m=a}v.push(m)}
+  const m=Math.max(...v)||1;return{d:b.duration,pk:v.map(a=>Math.round(a/m*100))}}finally{c.close()}
+}
+/* 文の長さから仮の時刻を割り当てる（あとで手で合わせられる） */
+function guess(seg,d){const n=seg.reduce((a,s)=>a+s.e.length,0);let t=0;seg.forEach(s=>{const k=s.e.length/n*d;s.s=t;t+=k;s.t=Math.max(s.s+.2,t-.1)})}
+$('form').onsubmit=async e=>{
+ e.preventDefault();const b=$('form').querySelector('.pri'),err=m=>{$('fmsg').textContent=m};err('');
+ const es=sents($('fe').value),js=sentJ($('fj').value),title=$('ft').value.trim();if(!es.length||!title){err('タイトルと英文を入れてください。');return}
+ b.disabled=true;b.textContent='保存しています…';
+ try{
+  const f=$('fa').files[0],old=editing,same=js.length===es.length,w=es.reduce((a,s)=>a+words(s),0),lang=$('fl').value;
+  const p={id:old?old.id:'u'+Date.now(),own:true,title,en:title,src:'自分で追加した教材',level:'',lang,br:lang==='en-GB',w,pron:[],raw:{e:$('fe').value,j:$('fj').value,v:$('fv').value},
+   vocab:$('fv').value.split('\n').map(l=>l.match(/^\s*(.+?)\s*(?:[=＝:：\t])\s*(.+)$/)).filter(Boolean).map(m=>[m[1],m[2]]),
+   jall:js.length&&!same?$('fj').value.trim():'',seg:es.map((s,i)=>({e:s,j:same?js[i]:''}))};
+  let rec=null;
+  if(f){const buf=await f.arrayBuffer();let q;try{q=await peaks(buf)}catch{throw Error('この音声ファイルは読み込めませんでした。MP3、M4A、WAVを試してください。')}
+   Object.assign(p,q);guess(p.seg,p.d);rec={buf,type:f.type||'audio/mpeg'}}
+  else if(old&&!old.tts){p.d=old.d;p.pk=old.pk;if(old.seg.length===p.seg.length)p.seg.forEach((s,i)=>{s.s=old.seg[i].s;s.t=old.seg[i].t});else guess(p.seg,p.d)}
+  else{p.tts=true;p.d=w/150*60}
+  if(!p.tts)p.src='自分で追加した教材（音声ファイル）';
+  if(rec)await tx('audio','readwrite',s=>s.put(rec,p.id));
+  await tx('items','readwrite',s=>s.put(p));
+  navigator.storage?.persist?.().catch(()=>{});
+  U=old?U.map(x=>x.id===p.id?p:x):[...U,p];editing=null;P=p;tabs();show('play');load(p);
+  if(f)$('intro').textContent='文の区切りは仮の位置です。「文のタイミングを合わせる」で音声に合わせてください。';
+ }catch(x){err(x&&x.name==='QuotaExceededError'?'端末の空き容量が足りず、保存できませんでした。':x&&x.message&&!x.name.includes('DOM')&&x.name==='Error'?x.message:'保存できませんでした。プライベートモードを使っていないか確認してください。')}
+ b.disabled=false;b.textContent='保存して練習する';
+};
+$('cancel').onclick=()=>show('play');
+$('edit').onclick=()=>openForm(P);
+$('del').onclick=async()=>{const b=$('del');if(b.textContent==='削除'){b.textContent='本当に削除する';return}
+ const id=P.id;try{await tx('items','readwrite',s=>s.delete(id));await tx('audio','readwrite',s=>s.delete(id));U=U.filter(x=>x.id!==id);P=D[0];tabs();load(D[0])}catch{b.textContent='削除できませんでした'}};
+
+/* 音声ファイルに文の開始位置を合わせる */
+function bars(){$('bar').hidden=view!=='play'||!!sync;$('syncbar').hidden=!sync}
+$('sync').onclick=()=>{halt();sync=[];bars();$('tap').textContent='1文目が始まったらタップ';hideE=false;rate=1;ui();au.currentTime=0;cur=0;mark(true);go()};
+$('tap').onclick=()=>{if(!sync)return;sync.push(Math.max(0,au.currentTime-.15));cur=sync.length-1;mark(true);if(sync.length===P.seg.length){endSync(true)}else $('tap').textContent=(sync.length+1)+'文目が始まったらタップ'};
+$('sx').onclick=()=>endSync();
+function endSync(ok){
+ if(!sync)return;const a=sync;sync=null;au.pause();bars();
+ if(ok&&a.length===P.seg.length){P.seg.forEach((s,i)=>{s.s=a[i];s.t=Math.max(a[i]+.2,(i<a.length-1?a[i+1]:P.d)-.1)});tx('items','readwrite',s=>s.put(P)).then(()=>$('intro').textContent='タイミングを保存しました。').catch(()=>$('intro').textContent='タイミングを保存できませんでした。')}
+ else $('intro').textContent='タイミング合わせを途中で終えました。前の設定のままです。';
+ cur=0;mark();ui();
+}
+
+/* バックアップ */
+const b64=buf=>new Promise(ok=>{const r=new FileReader();r.onload=()=>ok(r.result.split(',')[1]);r.readAsDataURL(new Blob([buf]))});
+$('exp').onclick=async()=>{
+ try{saveLog();const audio={};for(const p of U)if(!p.tts){const a=await tx('audio','readonly',s=>s.get(p.id));if(a)audio[p.id]={type:a.type,b64:await b64(a.buf)}}
+  const n='shadow-backup-'+day()+'.json',f=new File([JSON.stringify({app:'shadow',v:1,log,items:U,audio})],n,{type:'application/json'});
+  if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]})){await navigator.share({files:[f]})}
+  else{const a=el('a');a.href=URL.createObjectURL(f);a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9e3)}
+  $('bmsg').textContent='バックアップを書き出しました。'}catch(x){$('bmsg').textContent=x&&x.name==='AbortError'?'保存をやめました。':'書き出せませんでした。もう一度試してください。'}};
+$('impb').onclick=()=>$('imp').click();
+$('imp').onchange=async()=>{
+ const f=$('imp').files[0];$('imp').value='';if(!f)return;
+ try{const x=JSON.parse(await f.text());if(x.app!=='shadow'||!Array.isArray(x.items)||!Array.isArray(x.log?.done))throw 0;
+  for(const p of x.items){if(typeof p.id!=='string'||!Array.isArray(p.seg)||!p.seg.length)continue;const a=x.audio?.[p.id];if(a){const s=atob(a.b64),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);await tx('audio','readwrite',o=>o.put({buf:u.buffer,type:a.type},p.id))}await tx('items','readwrite',s=>s.put(p))}
+  const have=new Set(log.done.map(d=>d.t+d.id));x.log.done.forEach(d=>{if(!have.has(d.t+d.id))log.done.push(d)});
+  for(const k in x.log.time)for(const i in x.log.time[k]){const d=log.time[k]||={};d[i]=Math.max(d[i]||0,+x.log.time[k][i]||0)}
+  saveLog();U=await tx('items','readonly',s=>s.getAll());tabs();drawLog();$('bmsg').textContent='記録と教材を戻しました。'}
+ catch{$('bmsg').textContent='このファイルは読み込めませんでした。「ファイルに保存」で作ったファイルを選んでください。'}};
+
+/* 画面の切り替え */
+function show(v,form){
+ if(v!=='play'){endSync();halt();ui()}
+ view=v;document.querySelectorAll('[data-view]').forEach(e=>e.hidden=e.dataset.view!==v);
+ document.querySelectorAll('nav button').forEach(b=>press(b,b.dataset.v===v));bars();
+ if(v==='log')drawLog();if(v==='add'&&!form)openForm();scrollTo(0,0);
+}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));
+if('speechSynthesis' in window)speechSynthesis.getVoices();
+const last=LS.get('shadow.last','');
+tabs();show('play');load(D[0]);
+db().then(()=>tx('items','readonly',s=>s.getAll())).then(a=>{U=a;tabs()}).catch(()=>{}).finally(()=>{const p=all().find(x=>x.id===last);if(p&&p!==P&&!playing())load(p)});
 }
 </script></body></html>
