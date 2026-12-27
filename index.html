@@ -1,0 +1,2177 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><title>英語シャドーイング教材</title>
+<meta name="claude:search" content="英語リスニングのシャドーイング練習ページ。大学入試レベルの語彙で書いた6本の英文（約3分の長文4本と1分前後の短文2本）を音声つきで収録し、1文リピート、速度変更、英文を隠すモード、和訳、発音と語彙のメモで練習する。黄色い画面に音声波形と再生ボタンが並ぶ、語学学習用プレーヤー。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Noto+Sans+JP:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15140f);--ink:light-dark(#17150c,#f5f1e0);--sub:light-dark(#5c5844,#b9b397);--field:light-dark(#ffd83a,#4a3c00);--line:light-dark(#ddd8c4,#3a372a);--hot:light-dark(#c9280f,#ff8a6b);--on:light-dark(#fff,#15140f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Archivo,"Noto Sans JP",system-ui,sans-serif;overflow-x:clip;padding-bottom:96px}
+.w{max-width:860px;margin:auto;padding-inline:18px}
+h1{font-size:32px;line-height:1.15;margin:0;font-weight:800}h2{font-size:22px;line-height:1.3;margin:0 0 10px}
+button{font:inherit;color:inherit;background:none;border:2px solid var(--ink);border-radius:8px;min-height:44px;padding:4px 14px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.top{background:var(--field);padding-block:26px 22px}
+div.tabs{align-items:center;display:flex;gap:8px;overflow-x:auto;padding:12px 2px 0}.tabs b{flex:none;font-size:14px}.tabs button{flex:none;font-weight:700}
+#en{font-size:clamp(26px,6vw,40px);line-height:1.1;font-weight:800;margin:18px 0 4px}
+.top p{margin:0 0 6px;font-size:15px}
+#wave{display:flex;align-items:center;gap:1px;height:110px;margin-top:12px;cursor:pointer;touch-action:manipulation}
+#wave i{flex:1;background:var(--ink);opacity:.35;border-radius:1px}#wave i.c{opacity:1;background:var(--hot)}#wave i.p{opacity:1}
+</style>
+<div class="top"><div class="w"><h1>シャドーイング教材</h1><div id="tabL" class="tabs" role="group" aria-label="長文"><b>長文</b></div><div id="tabS" class="tabs" role="group" aria-label="短文"><b>短文</b></div>
+<div id="en" lang="en"></div><p id="meta"></p><p id="intro"></p><div id="wave" aria-hidden="true"></div></div></div>
+<style>
+.ctl{padding-block:22px 6px}.row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.row>b{flex:0 0 100%;font-size:14px;color:var(--sub)}#tip{margin:0 0 18px;font-weight:700}
+#segs{list-style:none;margin:0;padding:0}
+#segs li{border-top:1px solid var(--line);padding:14px 8px 14px 40px;position:relative;cursor:pointer}
+#segs li::before{content:attr(data-n);position:absolute;left:8px;top:17px;font-weight:800;color:var(--sub)}
+#segs li.on{background:color-mix(in srgb,var(--field) 45%,transparent)}#segs li.on::before{color:var(--hot)}
+.e{font-size:19px;line-height:1.65;font-weight:500}.e s{text-decoration:none;color:var(--hot);margin:0 .12em}
+.j{color:var(--sub);font-size:15px;margin-top:6px}
+.hideE .e span{color:transparent;background:var(--line);border-radius:4px;-webkit-box-decoration-break:clone;box-decoration-break:clone;user-select:none}.hideE .e s{color:transparent}
+.hideJ .j{display:none}
+.h{font-weight:700;font-size:15px;color:var(--hot);margin-bottom:4px}
+</style>
+<div class="w ctl"><div class="row" id="steps"><b>練習ステップ（押すと下の設定が切り替わります）</b></div><p id="tip"></p>
+<div class="row" id="rates"><b>速さ</b></div>
+<div class="row" id="opts"><b>表示とくり返し</b></div>
+<ol id="segs"></ol></div>
+<style>
+.notes{display:grid;gap:28px;padding-block:32px 40px}@media(min-width:700px){.notes{grid-template-columns:1fr 1fr}}
+dl{margin:0}dt{font-weight:800;font-size:17px;border-top:1px solid var(--line);padding-top:10px}dd{margin:0 0 10px;color:var(--sub);font-size:15px}
+.foot{font-size:14px;color:var(--sub);padding-bottom:30px}
+.bar{position:fixed;inset:auto 0 0;background:var(--ink);color:var(--bg);padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px))}
+.bar div{max-width:560px;margin:auto;display:grid;grid-template-columns:1fr 1.7fr 1fr 1.4fr;gap:8px}
+.bar button{border-color:transparent;padding:4px;font-weight:700;white-space:nowrap}.bar #play{background:var(--field);color:var(--ink)}
+.bar button[aria-pressed=true]{background:var(--bg);color:var(--ink)}
+</style>
+<div class="w notes"><section><h2>声に出すときのコツ</h2><dl id="pron"></dl></section><section><h2>おさえる語句</h2><dl id="vocab"></dl></section></div>
+<div class="w foot">英文はすべてこの教材のために書いたものです。3はケインズ、4はミル、6はW. ジェームズの議論をもとに、現代の例を加えてやさしく書き直しています。音声はAIによる合成音声、和訳は学習用の訳です。</div>
+<div class="bar"><div><button id="prev">前の文</button><button id="play">再生</button><button id="next">次の文</button><button id="loop" aria-pressed="false">1文リピート</button></div></div>
+<audio id="au" preload="auto"></audio>
+<script id="data" type="application/json">[
+{
+"id": "traffic",
+"title": "道路を広げても渋滞は消えない",
+"en": "Why wider roads fill up",
+"src": "オリジナル英文（この教材用に書き下ろし）",
+"kind": "講義調",
+"level": "大学入試レベル",
+"intro": "「誘発需要」と混雑課金をめぐる経済学の講義。論の転換を示す語（however, So, Still）で声の調子を変えるのがポイントです。",
+"pron": [
+[
+"not worth making at all",
+"at‿all がつながり「アロー(ル)」。not と all を強く"
+],
+[
+"the very speed that their arrival will eventually destroy",
+"関係詞節を切り離さず、speed から destroy まで一息のつもりで"
+],
+[
+"on a cleaner than on a banker",
+"対比。cleaner と banker を強く、on a は軽く"
+]
+],
+"vocab": [
+[
+"compete for ~",
+"～を求めて争う"
+],
+[
+"enormous",
+"莫大な"
+],
+[
+"consistent",
+"一貫した"
+],
+[
+"proportion",
+"割合"
+],
+[
+"discourage",
+"やる気をそぐ"
+],
+[
+"eventually",
+"やがて、結局は"
+],
+[
+"be reluctant to V",
+"～したがらない"
+],
+[
+"alternative",
+"代わりの手段"
+],
+[
+"consult",
+"意見を求める"
+]
+],
+"pk": [
+46,
+36,
+44,
+25,
+38,
+35,
+38,
+40,
+40,
+54,
+35,
+44,
+50,
+27,
+100,
+44,
+32,
+43,
+38,
+30,
+34,
+61,
+45,
+41,
+37,
+43,
+38,
+34,
+49,
+39,
+47,
+37,
+35,
+49,
+61,
+29,
+46,
+31,
+80,
+32,
+42,
+57,
+23,
+40,
+39,
+34,
+45,
+37,
+43,
+25,
+30,
+24,
+69,
+30,
+36,
+25,
+33,
+37,
+41,
+24,
+76,
+37,
+66,
+53,
+34,
+27,
+34,
+57,
+31,
+40,
+73,
+22,
+38,
+63,
+52,
+40,
+59,
+48,
+32,
+25,
+52,
+31,
+30,
+50,
+75,
+32,
+46,
+38,
+31,
+34,
+51,
+38,
+41,
+59,
+45,
+43,
+30,
+32,
+49,
+30,
+35,
+45,
+62,
+34,
+44,
+32,
+59,
+41,
+35,
+64,
+36,
+46,
+49,
+34,
+28,
+32,
+93,
+33,
+48,
+49,
+51,
+45,
+27,
+45,
+47,
+42,
+49,
+34,
+45,
+41,
+25,
+55,
+57,
+29,
+31,
+19,
+60,
+50,
+58,
+35,
+52,
+41,
+30,
+75,
+55,
+37,
+28,
+44,
+34,
+29,
+67,
+30,
+33,
+63,
+41,
+43,
+39,
+47,
+23,
+27,
+51,
+23,
+47,
+53,
+65,
+40,
+31,
+57,
+27,
+29
+],
+"f": "1_traffic.mp3",
+"seg": [
+{
+"h": "1 誰もが思いつく解決策",
+"e": "Anyone who has sat in a traffic jam / has probably arrived at the same solution: / build a bigger road.",
+"j": "渋滞に巻き込まれたことのある人なら、おそらく同じ解決策にたどり着いたことがあるでしょう。もっと大きな道路を造ればいい、と。",
+"s": 0.3,
+"t": 7.317
+},
+{
+"e": "It seems like simple mathematics. / If too many cars are competing for too little space, / then more space ought to mean less competition.",
+"j": "単純な算数のように思えます。少なすぎる空間を多すぎる車が奪い合っているなら、空間を増やせば奪い合いは減るはずです。",
+"s": 7.917,
+"t": 17.481
+},
+{
+"e": "Governments around the world have followed this logic for decades, / and they have spent enormous sums of money doing so.",
+"j": "世界中の政府が何十年もこの論理に従い、そのために莫大な金額を費やしてきました。",
+"s": 18.081,
+"t": 26.034
+},
+{
+"e": "The trouble is that, / in growing cities at least, / it hardly ever works for long.",
+"j": "問題は、少なくとも成長中の都市では、その効果がほとんど長続きしないことです。",
+"s": 26.634,
+"t": 31.952
+},
+{
+"e": "Consider a famous case from Houston, Texas, / where a major highway was widened / until, at some points, / it had more than twenty lanes.",
+"j": "テキサス州ヒューストンの有名な例を考えてみましょう。ある幹線高速道路が拡幅され、場所によっては20車線を超えるまでになりました。",
+"s": 32.552,
+"t": 42.397
+},
+{
+"e": "For a short while, / traffic moved more freely. / Within a few years, however, / rush-hour journeys were growing longer again.",
+"j": "しばらくの間、車の流れは良くなりました。ところが数年もしないうちに、ラッシュ時の移動時間は再び延びていきました。",
+"s": 42.997,
+"t": 51.482
+},
+{
+"e": "Economists who have studied American cities / describe a remarkably consistent pattern: / when the amount of road increases, / the amount of driving rises / in almost exactly the same proportion.",
+"j": "アメリカの都市を研究した経済学者たちは、驚くほど一貫した傾向を報告しています。道路の量が増えると、運転の量もほぼ同じ割合で増えるのです。",
+"s": 52.082,
+"t": 66.26
+},
+{
+"h": "2 なぜ元に戻るのか",
+"e": "Why should this be so? / The answer lies in the people / who were not on the road in the first place.",
+"j": "なぜそうなるのでしょうか。答えは、そもそも道路にいなかった人々にあります。",
+"s": 66.86,
+"t": 72.867
+},
+{
+"e": "A crowded road discourages drivers. / Some of them travel earlier or later, / some take the train, / and some decide that the trip / is not worth making at all.",
+"j": "混んだ道路は運転する気をなくさせます。時間を早めたり遅らせたりする人もいれば、電車を使う人もいて、そもそも出かける価値がないと判断する人もいます。",
+"s": 73.467,
+"t": 84.567
+},
+{
+"e": "Once the road is widened / and the traffic begins to flow, / all of these people have a reason to come back.",
+"j": "道路が広がり、車が流れ始めると、こうした人々全員に戻ってくる理由ができます。",
+"s": 85.167,
+"t": 92.328
+},
+{
+"e": "Over a longer period, / families move farther from the center, / and companies build offices and shopping malls / beside the new highway, / counting on the very speed / that their arrival will eventually destroy.",
+"j": "もっと長い期間で見ると、家族は中心部からさらに離れた場所へ移り、企業は新しい高速道路のそばにオフィスや商業施設を建てます。自分たちが来ることでいずれ失われる、まさにその速さを当てにしてです。",
+"s": 92.928,
+"t": 106.755
+},
+{
+"e": "In other words, / demand for road space is not a fixed quantity / waiting patiently to be satisfied. / It grows to fill whatever room it is given.",
+"j": "言い換えれば、道路空間への需要は、満たされるのをじっと待っている一定の量ではありません。与えられた余地をすべて埋めるまで増えるのです。",
+"s": 107.355,
+"t": 118.02
+},
+{
+"h": "3 値段をつけるという答え",
+"e": "So what would work? / Many economists give an answer / that politicians are reluctant to hear: / charge people for driving at the busiest times.",
+"j": "では、何が有効なのでしょう。多くの経済学者は、政治家が聞きたがらない答えを出します。最も混む時間帯の運転にお金を取ることです。",
+"s": 118.62,
+"t": 128.717
+},
+{
+"e": "Their reasoning is that every driver who enters a crowded street / slows down everybody else, / yet pays nothing for the delay.",
+"j": "その理屈はこうです。混んだ通りに入る運転者は誰もが他の全員を遅らせているのに、その遅れに対して何も払っていない。",
+"s": 129.317,
+"t": 138.026
+},
+{
+"e": "When something valuable is given away free of charge, / we should not be surprised / to find a long line of people waiting for it.",
+"j": "価値あるものが無料で配られていれば、そこに長い行列ができていても驚くにはあたりません。",
+"s": 138.626,
+"t": 146.836
+},
+{
+"e": "Stockholm put this idea to the test in 2006, / introducing a charge / for vehicles entering or leaving the city center.",
+"j": "ストックホルムは2006年にこの考えを試し、市の中心部に出入りする車両に料金を課しました。",
+"s": 147.436,
+"t": 156.725
+},
+{
+"e": "Before the experiment, / most residents were against it. / But traffic across the boundary fell by roughly a fifth, / and the improvement was visible almost overnight.",
+"j": "実験の前、住民の大半は反対でした。しかし境界を越える交通量はおよそ5分の1減り、改善はほぼ一夜にして目に見えるものとなりました。",
+"s": 157.325,
+"t": 168.228
+},
+{
+"e": "What is more interesting is what happened to public opinion. / Having lived with the charge for a while, / a majority came to support it.",
+"j": "さらに興味深いのは、世論に起きたことです。しばらくその課金とともに暮らすうちに、多数派が支持に回ったのです。",
+"s": 168.828,
+"t": 178.007
+},
+{
+"h": "4 残る問い",
+"e": "None of this means / that the policy is beyond criticism. / A fixed charge weighs more heavily on a cleaner / than on a banker, / and a city without decent public transportation / offers its poorer residents / no real alternative.",
+"j": "だからといって、この政策に批判の余地がないわけではありません。一律の料金は、銀行家よりも清掃員に重くのしかかります。また、まともな公共交通のない都市では、貧しい住民に現実的な代わりの手段がありません。",
+"s": 178.607,
+"t": 195.137
+},
+{
+"e": "Much depends, therefore, / on how the money is spent / and on who is consulted / before the decision is made.",
+"j": "したがって、集めたお金をどう使うか、そして決定の前に誰の意見を聞くかに、多くがかかっています。",
+"s": 195.737,
+"t": 202.873
+},
+{
+"e": "Still, / the broader lesson is worth remembering. / Before we rush to supply more of something, / we ought to ask / why people want so much of it, / and what they are being asked to give up in return.",
+"j": "それでも、より広い教訓は覚えておく価値があります。何かの供給を急いで増やす前に、人々がなぜそれをそれほど欲しがるのか、そして引き換えに何を手放すよう求められているのかを問うべきなのです。",
+"s": 203.473,
+"t": 215.7
+}
+],
+"d": 216.3,
+"w": 505,
+"br": false
+},
+{
+"id": "clock",
+"title": "時計が時間をそろえた日",
+"en": "How the clock changed the day",
+"src": "オリジナル英文（この教材用に書き下ろし）",
+"kind": "講義調",
+"level": "大学入試レベル",
+"intro": "「正しい時刻」がどう作られたかをたどる社会史の講義。抽象語が多く、一橋の社会科学系の文章に近い内容です。イギリス発音。",
+"pron": [
+[
+"without giving it a moment's thought",
+"giving‿it‿a がつながる。moment's thought に山を置く"
+],
+[
+"fought against ... fought about ...",
+"対比は動詞でなく前置詞にある。against と about を強く"
+],
+[
+"spent, saved, or wasted",
+"3つを同じ間隔で刻み、最後の wasted で下げる"
+]
+],
+"vocab": [
+[
+"assume / assumption",
+"思い込む／思い込み"
+],
+[
+"absurd",
+"ばかげた"
+],
+[
+"regard A as B",
+"AをBとみなす"
+],
+[
+"fatal",
+"命にかかわる"
+],
+[
+"adopt",
+"採用する"
+],
+[
+"authority",
+"権威、権限"
+],
+[
+"by contrast",
+"対照的に"
+],
+[
+"discipline",
+"規律"
+],
+[
+"resistance",
+"抵抗"
+],
+[
+"tend to V",
+"～しがちである"
+]
+],
+"pk": [
+64,
+45,
+53,
+47,
+55,
+30,
+53,
+56,
+38,
+100,
+46,
+58,
+34,
+64,
+38,
+62,
+38,
+50,
+46,
+44,
+48,
+39,
+59,
+42,
+42,
+44,
+30,
+58,
+41,
+43,
+55,
+49,
+39,
+26,
+55,
+42,
+46,
+46,
+29,
+56,
+52,
+55,
+35,
+46,
+68,
+44,
+56,
+41,
+21,
+54,
+43,
+49,
+44,
+33,
+56,
+54,
+67,
+29,
+46,
+53,
+42,
+47,
+38,
+19,
+61,
+46,
+18,
+57,
+48,
+37,
+48,
+45,
+58,
+38,
+53,
+53,
+34,
+53,
+74,
+63,
+53,
+39,
+38,
+32,
+51,
+38,
+42,
+42,
+62,
+45,
+49,
+38,
+24,
+65,
+37,
+43,
+53,
+53,
+41,
+40,
+49,
+34,
+30,
+42,
+44,
+68,
+41,
+43,
+60,
+57,
+38,
+44,
+30,
+56,
+43,
+45,
+61,
+71,
+36,
+39,
+53,
+50,
+37,
+64,
+36,
+58,
+44,
+43,
+18,
+58,
+49,
+50,
+63,
+55,
+56,
+42,
+56,
+40,
+48,
+39,
+34,
+51,
+41,
+57,
+52,
+50,
+44,
+29,
+60,
+47,
+45,
+48,
+43,
+31,
+47,
+41,
+30,
+52,
+54,
+36,
+61,
+41,
+38,
+53,
+52,
+46,
+63,
+61,
+37,
+24
+],
+"f": "2_clock.mp3",
+"seg": [
+{
+"h": "1 町ごとに違った時刻",
+"e": "If I asked you what time it is, / you would glance at your phone / and give me an answer / correct to the minute.",
+"j": "今何時かと尋ねたら、皆さんはスマートフォンに目をやり、分単位で正確な答えを返してくれるでしょう。",
+"s": 0.3,
+"t": 5.676
+},
+{
+"e": "You would also assume, / without giving it a moment's thought, / that everyone else in the country / would say exactly the same thing.",
+"j": "そして、少しも考えることなく、国中の誰もがまったく同じ答えを言うと思い込んでいるはずです。",
+"s": 6.276,
+"t": 13.161
+},
+{
+"e": "For most of human history, / that assumption would have been absurd.",
+"j": "人類の歴史の大半において、その思い込みはばかげたものだったでしょう。",
+"s": 13.761,
+"t": 17.372
+},
+{
+"e": "Until the nineteenth century, / each town set its clocks by the sun. / Noon was simply the moment / when the sun stood highest over that particular place.",
+"j": "19世紀まで、それぞれの町は太陽に合わせて時計を設定していました。正午とは、単にその土地で太陽が最も高くなる瞬間のことでした。",
+"s": 17.971,
+"t": 26.708
+},
+{
+"e": "Since the sun reaches the east before the west, / the clocks in Bristol / ran about ten minutes behind those in London.",
+"j": "太陽は西より東に先に届くため、ブリストルの時計はロンドンの時計より約10分遅れていました。",
+"s": 27.308,
+"t": 33.793
+},
+{
+"e": "Nobody regarded this as a problem, / because nobody could travel fast enough to notice.",
+"j": "誰もこれを問題だとは思いませんでした。気づくほど速く移動できる人がいなかったからです。",
+"s": 34.393,
+"t": 39.421
+},
+{
+"h": "2 鉄道が持ち込んだ時間",
+"e": "Then came the railways. / A timetable is a kind of promise, / and it cannot be kept / if every station along the line / has its own idea of what time it is.",
+"j": "そこへ鉄道が登場しました。時刻表は一種の約束です。沿線の駅がそれぞれ独自の時刻を持っていたのでは、その約束は守れません。",
+"s": 40.021,
+"t": 48.973
+},
+{
+"e": "Worse still, / two trains sharing a single track / might be guided by two different clocks, / with fatal results.",
+"j": "さらに悪いことに、単線を共有する2本の列車が別々の時計に従えば、命にかかわる結果になりかねませんでした。",
+"s": 49.573,
+"t": 55.762
+},
+{
+"e": "In the 1840s, therefore, / British railway companies began to adopt London time / throughout their networks.",
+"j": "そこで1840年代、イギリスの鉄道会社は路線網全体でロンドン時間を採用し始めました。",
+"s": 56.362,
+"t": 64.186
+},
+{
+"e": "Some towns were strongly opposed to this. / For a number of years, / there were public clocks with two minute hands, / one showing local time / and the other showing the time of the railway.",
+"j": "これに強く反発する町もありました。何年もの間、分針が2本ある公共の時計が存在しました。1本は地元の時刻を、もう1本は鉄道の時刻を示していたのです。",
+"s": 64.786,
+"t": 74.766
+},
+{
+"e": "In the end, / convenience won. / But it was not until 1880 / that Parliament made a single standard time / part of national law.",
+"j": "結局、便利さが勝ちました。しかし、議会が単一の標準時を国の法律としたのは、1880年になってからでした。",
+"s": 75.366,
+"t": 84.558
+},
+{
+"e": "What had changed was more than the position of a few clock hands. / The authority to say what time it was / had passed from the sky / to an institution.",
+"j": "変わったのは、いくつかの時計の針の位置だけではありませんでした。何時であるかを告げる権威が、空から制度へと移ったのです。",
+"s": 85.158,
+"t": 93.455
+},
+{
+"h": "3 時間で買われる労働",
+"e": "Something similar was taking place inside the factory. / In a farming village, / work was organised around tasks: / you milked the cows when they needed milking, / and you brought in the harvest before it rained.",
+"j": "似たことが工場の中でも起きていました。農村では、仕事は作業を中心に組み立てられていました。乳しぼりが必要なときに牛の乳をしぼり、雨が降る前に収穫を取り込んだのです。",
+"s": 94.055,
+"t": 106.059
+},
+{
+"e": "The factory, by contrast, / bought not the task but the hour. / Once labour is measured in this way, / time becomes a currency; / it is no longer passed, / but spent, saved, or wasted.",
+"j": "対照的に工場は、作業ではなく時間を買いました。労働がこのように測られるようになると、時間は通貨になります。もはや過ぎゆくものではなく、使い、節約し、浪費するものになるのです。",
+"s": 106.659,
+"t": 117.504
+},
+{
+"e": "Workers did not accept the new discipline / without resistance. / Over several generations, however, / the struggle itself changed its character.",
+"j": "労働者たちは、この新しい規律を抵抗なしに受け入れたわけではありません。しかし何世代かのうちに、闘争そのものの性格が変わりました。",
+"s": 118.104,
+"t": 126.336
+},
+{
+"e": "At first, / people fought against the rule of the clock. / Later, / they fought about the clock, / demanding a shorter day / and extra pay for overtime.",
+"j": "最初、人々は時計による支配に対して闘いました。後になると、時計をめぐって闘い、労働時間の短縮や残業への割増賃金を求めるようになりました。",
+"s": 126.936,
+"t": 135.257
+},
+{
+"e": "They had learnt their employers' lesson, / and learnt it only too well: / time was money, / and they wanted a fair price for it.",
+"j": "彼らは雇い主の教えを学んでいました。それも十二分に学んでいたのです。時は金なり、だからこそ公正な値段を求めたのです。",
+"s": 135.857,
+"t": 142.334
+},
+{
+"h": "4 今の私たちへ",
+"e": "Why does this matter today? / It matters because arrangements that feel natural / are often not natural at all.",
+"j": "これがなぜ今日、重要なのでしょう。自然に感じられる仕組みが、実は少しも自然ではないことが多いからです。",
+"s": 142.934,
+"t": 149.22
+},
+{
+"e": "The clock now follows us home / in the form of messages / that arrive long after the office has closed, / and we tend to blame ourselves / for failing to keep up.",
+"j": "時計は今や、職場が閉まってからずっと後に届くメッセージという形で家までついてきます。そして私たちは、ついていけない自分を責めがちです。",
+"s": 149.82,
+"t": 158.635
+},
+{
+"e": "History suggests a different response. / If our sense of time was made by people, / for particular purposes, / then it can also be questioned, / and perhaps remade, / by people with other purposes in mind.",
+"j": "歴史は別の応じ方を示唆しています。私たちの時間感覚が、特定の目的のために人の手で作られたものなら、別の目的を持つ人々がそれを問い直し、ことによると作り直すこともできるはずです。",
+"s": 159.235,
+"t": 171.235
+}
+],
+"d": 171.8,
+"w": 479,
+"br": true
+},
+{
+"id": "london",
+"title": "1914年、当たり前が終わった夏",
+"en": "The summer the world closed",
+"src": "ケインズ『平和の経済的帰結』（1919年）の内容をもとに書き下ろし",
+"kind": "講義調",
+"level": "大学入試レベル",
+"intro": "前回のケインズの内容を、入試レベルの単語で講義として書き直しました。グローバル化は後戻りしうる、という話です。イギリス発音。",
+"pron": [
+[
+"normal, certain, and permanent",
+"3つを同じリズムで刻み、最後を下げる"
+],
+[
+"not the wealth of this society but its state of mind",
+"not A but B。wealth と state of mind を強く"
+],
+[
+"what we take for granted today",
+"take‿for は軽く、granted を強く"
+]
+],
+"vocab": [
+[
+"invest A in B",
+"AをBに投資する"
+],
+[
+"profit",
+"利益"
+],
+[
+"permanent",
+"永続する"
+],
+[
+"conflict",
+"対立"
+],
+[
+"merely",
+"単に～にすぎない"
+],
+[
+"interrupt",
+"中断する"
+],
+[
+"it is tempting to V",
+"つい～したくなる"
+],
+[
+"maintain",
+"維持する"
+],
+[
+"prove to be ~",
+"～だと判明する"
+],
+[
+"take ~ for granted",
+"～を当然と思う"
+]
+],
+"pk": [
+91,
+63,
+68,
+57,
+91,
+54,
+83,
+73,
+80,
+51,
+54,
+70,
+76,
+61,
+59,
+77,
+54,
+58,
+74,
+58,
+70,
+83,
+57,
+81,
+70,
+81,
+58,
+71,
+77,
+62,
+84,
+68,
+93,
+59,
+69,
+59,
+63,
+62,
+63,
+67,
+68,
+71,
+93,
+52,
+77,
+74,
+88,
+76,
+82,
+79,
+96,
+64,
+67,
+77,
+67,
+68,
+75,
+58,
+62,
+60,
+69,
+55,
+74,
+66,
+73,
+69,
+71,
+52,
+58,
+69,
+65,
+72,
+74,
+64,
+86,
+59,
+86,
+67,
+54,
+69,
+60,
+63,
+67,
+72,
+65,
+50,
+84,
+80,
+100,
+69,
+63,
+63,
+75,
+79,
+56,
+61,
+58,
+83,
+70,
+54,
+70,
+81,
+83,
+72,
+53,
+69,
+59,
+75,
+69,
+62,
+66,
+59,
+71,
+73,
+68,
+68,
+73,
+78,
+86,
+64,
+68,
+91,
+69,
+69,
+65,
+83,
+65,
+72,
+70,
+59,
+78,
+55,
+60,
+81,
+64,
+62,
+82,
+69,
+72,
+68,
+59,
+83,
+57,
+52,
+73,
+71,
+73,
+69,
+64,
+76,
+63,
+77,
+64,
+70,
+62,
+71,
+67,
+82,
+51,
+97,
+62,
+61,
+71,
+69,
+69,
+72,
+62,
+91,
+73,
+28
+],
+"f": "3_london.mp3",
+"seg": [
+{
+"h": "1 百年前のグローバル化",
+"e": "We often speak of globalisation / as if it were an invention of our own time.",
+"j": "私たちはよく、グローバル化がまるで自分たちの時代の発明であるかのように語ります。",
+"s": 0.3,
+"t": 6.115
+},
+{
+"e": "But the economist John Maynard Keynes, / writing in 1919, / described a world / that sounds surprisingly familiar.",
+"j": "しかし、経済学者ジョン・メイナード・ケインズが1919年に描いた世界は、驚くほどなじみ深く聞こえます。",
+"s": 6.715,
+"t": 16.403
+},
+{
+"e": "Imagine a wealthy man in London / a few years before the First World War. / He is still in bed, / drinking his morning tea.",
+"j": "第一次世界大戦の数年前の、ロンドンの裕福な男性を想像してみてください。彼はまだベッドの中で、朝の紅茶を飲んでいます。",
+"s": 17.003,
+"t": 25.325
+},
+{
+"e": "By telephone, / he can order goods from every part of the earth / and expect them to be delivered to his door.",
+"j": "電話一本で、地球上のあらゆる場所の品物を注文し、玄関先まで届くものと期待できます。",
+"s": 25.925,
+"t": 33.141
+},
+{
+"e": "With the same telephone, / he can invest his money / in a mine in Africa / or a railway in South America, / and share in the profits / without any effort.",
+"j": "同じ電話で、アフリカの鉱山や南米の鉄道に投資し、何の苦労もなく利益の分け前を得ることもできます。",
+"s": 33.741,
+"t": 44.329
+},
+{
+"e": "If he feels like travelling, / he can leave for almost any country / without a passport.",
+"j": "旅に出たくなれば、ほとんどどの国へでもパスポートなしで出発できます。",
+"s": 44.929,
+"t": 50.465
+},
+{
+"e": "He need not know anything / about the language, the religion, or the customs / of the place he is visiting.",
+"j": "訪れる土地の言語も宗教も習慣も、何一つ知っている必要はありません。",
+"s": 51.065,
+"t": 58.162
+},
+{
+"h": "2 豊かさと思い込み",
+"e": "Not everyone lived like this, of course. / Most people worked long hours / and had few comforts.",
+"j": "もちろん、誰もがこのように暮らしていたわけではありません。大半の人は長時間働き、快適なものはわずかしかありませんでした。",
+"s": 58.762,
+"t": 65.075
+},
+{
+"e": "Even so, / Keynes tells us, / they seemed fairly satisfied, / partly because a person of ability / had some hope of rising / into a higher class.",
+"j": "それでもケインズによれば、人々はまずまず満足しているように見えました。能力のある人には、より上の階級へ上がる望みがいくらかあったことも、その一因です。",
+"s": 65.675,
+"t": 76.078
+},
+{
+"e": "What interested him most, however, / was not the wealth of this society / but its state of mind.",
+"j": "しかし彼が最も関心を持ったのは、この社会の富ではなく、その心のあり方でした。",
+"s": 76.678,
+"t": 82.964
+},
+{
+"e": "The man in London / regarded his way of life / as normal, certain, and permanent.",
+"j": "ロンドンの男性は、自分の暮らし方を、普通で、確実で、永遠に続くものとみなしていました。",
+"s": 83.564,
+"t": 89.246
+},
+{
+"e": "If it changed at all, / it would surely change for the better.",
+"j": "変わることがあるとしても、きっと良いほうに変わるはずでした。",
+"s": 89.846,
+"t": 93.778
+},
+{
+"e": "He did read about political conflict, / about competition between nations / and hatred between peoples. / But to him / these were merely stories / in the morning newspaper.",
+"j": "政治的な対立や、国家間の競争、民族間の憎しみについて、彼も確かに読んではいました。しかし彼にとって、それは朝刊に載っている話にすぎませんでした。",
+"s": 94.378,
+"t": 106.349
+},
+{
+"e": "They seemed to have no influence / on the real business of economic life.",
+"j": "経済生活という現実の営みには、何の影響もないように見えたのです。",
+"s": 106.949,
+"t": 112.084
+},
+{
+"h": "3 崩れた前提",
+"e": "Then, in August 1914, / the war began, / and that world disappeared / within a matter of weeks.",
+"j": "そして1914年8月、戦争が始まり、その世界はわずか数週間のうちに消え去りました。",
+"s": 112.684,
+"t": 120.812
+},
+{
+"e": "Borders were closed, / trade was interrupted, / and passports became a normal part of travel.",
+"j": "国境は閉ざされ、貿易は中断され、パスポートは旅行に当たり前に必要なものになりました。",
+"s": 121.412,
+"t": 127.684
+},
+{
+"e": "By some measures, / it took more than half a century / for the world economy / to become as closely connected / as it had been before.",
+"j": "いくつかの尺度によれば、世界経済が以前と同じくらい緊密に結びつくまでに、半世紀以上かかりました。",
+"s": 128.284,
+"t": 136.95
+},
+{
+"h": "4 私たちは違うのか",
+"e": "It is tempting to look back / and wonder / how those people could have been so blind. / Yet we may be making the same mistake.",
+"j": "振り返って、あの人たちはどうしてあれほど何も見えていなかったのかと思いたくなります。しかし、私たちも同じ間違いをしているのかもしれません。",
+"s": 137.55,
+"t": 145.473
+},
+{
+"e": "We, too, / order goods from the other side of the world / with a touch of a finger, / and we rarely ask / what makes this possible.",
+"j": "私たちもまた、指先ひとつで地球の反対側から品物を注文し、何がそれを可能にしているのかをめったに問いません。",
+"s": 146.073,
+"t": 154.205
+},
+{
+"e": "An open world / does not maintain itself. / It depends on trust, / on agreements between governments, / and on a general belief / that everyone will benefit.",
+"j": "開かれた世界は、ひとりでに維持されるわけではありません。信頼と、政府間の合意と、誰もが利益を得るという広く共有された信念に支えられているのです。",
+"s": 154.805,
+"t": 165.549
+},
+{
+"e": "When large numbers of people / no longer share that belief, / the system may prove to be far weaker / than it appears.",
+"j": "多くの人がその信念を共有しなくなったとき、その仕組みは見かけよりはるかに弱いと判明するかもしれません。",
+"s": 166.149,
+"t": 173.955
+},
+{
+"e": "The lesson, then, / is not that progress is impossible. / It is that what we take for granted today / was built by human effort, / and can be lost / through human carelessness.",
+"j": "ですから教訓は、進歩は不可能だということではありません。私たちが今日当たり前と思っているものは、人間の努力によって築かれたのであり、人間の不注意によって失われうる、ということなのです。",
+"s": 174.555,
+"t": 185.929
+}
+],
+"d": 186.5,
+"w": 436,
+"br": true
+},
+{
+"id": "opinions",
+"title": "反対意見はなぜ必要か",
+"en": "Why we need people who disagree",
+"src": "ミル『自由論』（1859年）の考えをもとに書き下ろし",
+"kind": "講義調",
+"level": "大学入試レベル",
+"intro": "前回のミルの議論を、入試レベルの単語とSNS時代の例で書き直しました。自由英作文の材料にも使える内容です。",
+"pron": [
+[
+"prevented from speaking",
+"from は弱く。vent と speak に山"
+],
+[
+"does not really understand even that side",
+"even that を強く。ここが主張の核"
+],
+[
+"so fairly that the person who holds it would say",
+"so ... that を一続きの流れで。holds‿it がつながる"
+]
+],
+"vocab": [
+[
+"prevent A from V-ing",
+"Aが～するのを妨げる"
+],
+[
+"individual",
+"個人"
+],
+[
+"victim",
+"被害者"
+],
+[
+"challenge",
+"異議を唱える"
+],
+[
+"claim",
+"主張"
+],
+[
+"reject",
+"退ける、拒否する"
+],
+[
+"defend",
+"擁護する"
+],
+[
+"opposing",
+"反対の"
+],
+[
+"objection",
+"反論"
+],
+[
+"a matter of debate",
+"議論の的"
+]
+],
+"pk": [
+48,
+100,
+43,
+54,
+32,
+65,
+54,
+28,
+49,
+61,
+57,
+52,
+26,
+56,
+39,
+53,
+48,
+54,
+56,
+48,
+45,
+36,
+74,
+42,
+61,
+58,
+38,
+54,
+46,
+54,
+44,
+44,
+31,
+59,
+55,
+50,
+41,
+35,
+60,
+41,
+40,
+61,
+37,
+55,
+41,
+49,
+70,
+41,
+42,
+61,
+44,
+52,
+69,
+60,
+28,
+50,
+36,
+35,
+39,
+58,
+44,
+49,
+35,
+75,
+57,
+42,
+49,
+26,
+41,
+54,
+46,
+42,
+47,
+33,
+65,
+51,
+38,
+67,
+43,
+53,
+45,
+42,
+66,
+56,
+35,
+49,
+64,
+62,
+53,
+48,
+38,
+35,
+74,
+33,
+40,
+62,
+54,
+51,
+54,
+55,
+43,
+31,
+42,
+39,
+52,
+52,
+66,
+52,
+36,
+49,
+32,
+57,
+36,
+60,
+44,
+39,
+46,
+59,
+42,
+44,
+24,
+43,
+60,
+39,
+34,
+62,
+47,
+31,
+53,
+46,
+30,
+53,
+37,
+37,
+80,
+69,
+82,
+43,
+40,
+37,
+53,
+51,
+40,
+57,
+44,
+55,
+37,
+55,
+44,
+44,
+40,
+31,
+48,
+44,
+41,
+62,
+69,
+71,
+44,
+43,
+38,
+32,
+72,
+64,
+46,
+43,
+77,
+51,
+43,
+32
+],
+"f": "4_opinions.mp3",
+"seg": [
+{
+"h": "1 たった一人の反対者",
+"e": "Suppose that nearly everyone in a society / holds the same opinion, / and only one person disagrees.",
+"j": "ある社会のほとんど全員が同じ意見を持ち、たった一人だけが反対しているとしましょう。",
+"s": 0.3,
+"t": 7.059
+},
+{
+"e": "Would it matter / if that one person were prevented from speaking?",
+"j": "その一人が発言を妨げられたとしたら、それは問題でしょうか。",
+"s": 7.659,
+"t": 11.093
+},
+{
+"e": "Many of us would say / that it is unfair to that individual. / The British philosopher John Stuart Mill / went much further.",
+"j": "多くの人は、その個人に対して不公平だと言うでしょう。イギリスの哲学者ジョン・スチュアート・ミルは、さらにずっと踏み込みました。",
+"s": 11.693,
+"t": 19.193
+},
+{
+"e": "He argued that the real victims / are all the others, / including people who have not yet been born.",
+"j": "本当の被害者は、まだ生まれていない人々も含めた、残り全員だと論じたのです。",
+"s": 19.793,
+"t": 25.553
+},
+{
+"h": "2 どちらに転んでも損をする",
+"e": "His reasoning is simple but powerful. / Consider first the possibility / that the unpopular opinion is right.",
+"j": "彼の論理は単純ですが強力です。まず、その不人気な意見が正しい可能性を考えてみましょう。",
+"s": 26.153,
+"t": 33.521
+},
+{
+"e": "In that case, / by keeping it quiet, / society loses the chance / to correct its own mistake.",
+"j": "その場合、それを黙らせることで、社会は自らの誤りを正す機会を失います。",
+"s": 34.121,
+"t": 39.776
+},
+{
+"e": "History offers plenty of examples. / Ideas that were once laughed at, / or even punished, / are now taught in every school.",
+"j": "歴史にはその例がたくさんあります。かつて笑われ、罰せられさえした考えが、今ではどの学校でも教えられています。",
+"s": 40.376,
+"t": 48.161
+},
+{
+"e": "But what if the unpopular opinion is wrong? / Surely nothing is lost then.",
+"j": "しかし、その不人気な意見が間違っていたらどうでしょう。それなら、失うものは何もないはずです。",
+"s": 48.761,
+"t": 53.378
+},
+{
+"e": "Mill did not agree. / A belief that is never challenged, / he said, / slowly loses its meaning.",
+"j": "ミルはそうは考えませんでした。一度も異議を唱えられない信念は、少しずつ意味を失っていく、と彼は言いました。",
+"s": 53.978,
+"t": 59.887
+},
+{
+"e": "People go on repeating it, / but they can no longer explain / why it is true.",
+"j": "人々はそれをくり返し口にし続けますが、なぜそれが正しいのかを、もはや説明できなくなるのです。",
+"s": 60.487,
+"t": 64.99
+},
+{
+"h": "3 自分の側さえ知らない",
+"e": "This leads to one of his most famous claims: / a person who knows only one side of an argument / does not really understand / even that side.",
+"j": "ここから、彼の最も有名な主張の一つが導かれます。議論の一方の側しか知らない人は、その側さえ本当には理解していない、というものです。",
+"s": 65.59,
+"t": 74.322
+},
+{
+"e": "It is not enough, he added, / to hear the opposite view / from someone who already rejects it.",
+"j": "さらに彼は、反対の見方を、すでにそれを否定している人から聞くだけでは十分でない、と付け加えました。",
+"s": 74.922,
+"t": 80.361
+},
+{
+"e": "We have to hear it / from people who truly believe it / and who will defend it / as well as they can.",
+"j": "それを心から信じ、できる限りうまく擁護する人々から聞かなければならないのです。",
+"s": 80.961,
+"t": 86.536
+},
+{
+"h": "4 画面の中の反対意見",
+"e": "Now think about / how we receive information today. / Social media shows us / what we are likely to enjoy, / and what we enjoy most / is being told that we are right.",
+"j": "では、今日私たちがどう情報を受け取っているかを考えてみましょう。ソーシャルメディアは私たちが気に入りそうなものを見せます。そして私たちが最も気に入るのは、あなたは正しいと言われることです。",
+"s": 87.136,
+"t": 97.38
+},
+{
+"e": "When an opposing view does appear, / it is often the most foolish version of it, / chosen by someone / who wants us to laugh or get angry.",
+"j": "反対の見方が現れるとしても、たいていはその最も愚かな形のもので、私たちを笑わせたり怒らせたりしたい誰かが選んだものです。",
+"s": 97.98,
+"t": 106.304
+},
+{
+"e": "We come away feeling / that we have considered both sides, / when in fact / we have done nothing of the sort.",
+"j": "私たちは両方の側を検討した気になって終わりますが、実際にはそんなことは少しもしていないのです。",
+"s": 106.904,
+"t": 112.614
+},
+{
+"h": "5 自由の限界と、できること",
+"e": "There is a serious objection to all this. / Some speech does real harm, / and those who suffer from it / are often the people / with the least power to answer back.",
+"j": "これに対しては、重大な反論があります。言論の中には現実に害を与えるものがあり、それに苦しむのは、言い返す力が最も弱い人々であることが多いのです。",
+"s": 113.214,
+"t": 122.812
+},
+{
+"e": "Mill himself accepted / that freedom has limits / when it leads directly to the harm of others. / Where exactly to draw the line / is still a matter of debate.",
+"j": "ミル自身も、自由が他者への害に直接つながる場合には限界があると認めていました。正確にどこに線を引くべきかは、今も議論の的です。",
+"s": 123.412,
+"t": 133.395
+},
+{
+"e": "Even so, / there is something each of us can do. / Before rejecting an opinion, / try to state it so fairly / that the person who holds it / would say, / yes, that is exactly what I mean.",
+"j": "それでも、私たち一人ひとりにできることがあります。ある意見を退ける前に、それを公平に言い表してみるのです。その意見の持ち主が「そう、まさにそれが言いたいことだ」と言うくらいに。",
+"s": 133.995,
+"t": 145.316
+},
+{
+"e": "If you cannot do that, / you may not be ready / to disagree with it.",
+"j": "それができないなら、まだ反対する準備ができていないのかもしれません。",
+"s": 145.916,
+"t": 149.379
+}
+],
+"d": 150.0,
+"w": 409,
+"br": false
+},
+{
+"id": "fine",
+"title": "罰金が逆効果になるとき",
+"en": "When a fine becomes a price",
+"src": "オリジナル英文（この教材用に書き下ろし）",
+"kind": "講義調",
+"level": "大学入試レベル",
+"intro": "イスラエルの保育園で行われた有名な実験（Gneezy & Rustichini, 2000）を題材にした講義。現代の話し言葉なので、ここから始めるのがおすすめです。",
+"pron": [
+[
+"kept turning up",
+"kept の t はほぼ消え、turning up は「ターニンガッ(プ)」とつながる"
+],
+[
+"would rather not do that",
+"would は弱く「(ウ)ド」。rather と not に強勢"
+],
+[
+"What had gone wrong?",
+"had は軽く添えるだけ。gone wrong に強勢"
+]
+],
+"vocab": [
+[
+"presumably",
+"おそらく"
+],
+[
+"considerably",
+"かなり"
+],
+[
+"take advantage of ~",
+"～につけ込む、～を利用する"
+],
+[
+"replace",
+"～に取って代わる"
+],
+[
+"abolish",
+"廃止する"
+],
+[
+"obligation",
+"義務"
+]
+],
+"pk": [
+20,
+71,
+86,
+47,
+32,
+75,
+82,
+48,
+34,
+42,
+42,
+39,
+32,
+0,
+98,
+64,
+52,
+57,
+47,
+53,
+43,
+31,
+84,
+66,
+67,
+72,
+42,
+43,
+75,
+39,
+35,
+0,
+19,
+64,
+47,
+66,
+82,
+69,
+41,
+28,
+0,
+73,
+44,
+43,
+71,
+22,
+0,
+50,
+55,
+74,
+80,
+62,
+31,
+16,
+63,
+42,
+43,
+53,
+23,
+0,
+54,
+71,
+53,
+53,
+53,
+47,
+44,
+37,
+8,
+68,
+54,
+59,
+39,
+4,
+0,
+54,
+63,
+31,
+0,
+72,
+82,
+41,
+54,
+59,
+45,
+52,
+57,
+45,
+43,
+38,
+47,
+57,
+97,
+58,
+43,
+68,
+56,
+50,
+34,
+0,
+74,
+83,
+47,
+33,
+61,
+23,
+84,
+41,
+46,
+66,
+54,
+40,
+60,
+55,
+0,
+13,
+100,
+67,
+64,
+58,
+46,
+44,
+29,
+1,
+77,
+42,
+35,
+0,
+53,
+50,
+65,
+63,
+75,
+52,
+35,
+42,
+37,
+52,
+17,
+0,
+60,
+95,
+70,
+39,
+44,
+65,
+44,
+46,
+81,
+65,
+30,
+0,
+77,
+87,
+81,
+39,
+39,
+36,
+18,
+0,
+74,
+59,
+47,
+37,
+47,
+47,
+36,
+39,
+2,
+0
+],
+"f": "5_fine.mp3",
+"seg": [
+{
+"e": "Let me start with a problem / that sounds almost too simple / to be interesting.",
+"j": "まず、単純すぎて面白くもなさそうな問題から始めましょう。",
+"s": 0.3,
+"t": 4.436
+},
+{
+"e": "A group of day-care centers in Israel / had parents who kept turning up late / to collect their children.",
+"j": "イスラエルのある保育園グループでは、子どもの迎えにいつも遅れてくる親たちがいました。",
+"s": 5.036,
+"t": 10.739
+},
+{
+"e": "So researchers tried the obvious solution: / they introduced a small fine.",
+"j": "そこで研究者たちは、誰もが思いつく対策を試しました。少額の罰金を導入したのです。",
+"s": 11.339,
+"t": 15.896
+},
+{
+"e": "Now, what would you expect to happen? / Fewer late parents, presumably.",
+"j": "さて、どうなると思いますか。おそらく、遅れる親は減るはずですよね。",
+"s": 16.496,
+"t": 20.466
+},
+{
+"e": "In fact, / the number of late arrivals went up, / and it went up considerably.",
+"j": "ところが実際には、遅刻の件数は増えました。それもかなり増えたのです。",
+"s": 21.066,
+"t": 25.386
+},
+{
+"e": "What had gone wrong? / Before the fine, / being late meant taking advantage of a teacher's kindness, / and most people would rather not do that.",
+"j": "何がまずかったのでしょう。罰金ができる前、遅刻とは先生の善意に甘えることであり、たいていの人はそれを避けたいと思っていました。",
+"s": 25.986,
+"t": 34.247
+},
+{
+"e": "Once there was a fee, however, / lateness turned into something you could simply buy.",
+"j": "ところが料金がつくと、遅刻はお金で買えるものに変わってしまいました。",
+"s": 34.847,
+"t": 39.528
+},
+{
+"e": "The fine had not strengthened the social rule; / it had replaced it.",
+"j": "罰金は社会のルールを強めたのではなく、それに取って代わったのです。",
+"s": 40.128,
+"t": 43.995
+},
+{
+"e": "And here is the part / that ought to worry people who make policy. / When the fine was abolished, / the old behavior did not come back.",
+"j": "そしてここが、政策立案者が懸念すべき点です。罰金が廃止されても、以前の行動は戻らなかったのです。",
+"s": 44.595,
+"t": 52.322
+},
+{
+"e": "A sense of obligation, / it seems, / is far easier to destroy / than it is to rebuild.",
+"j": "義務感というものは、築き直すより壊すほうがはるかに簡単なようです。",
+"s": 52.922,
+"t": 58.294
+}
+],
+"d": 58.9,
+"w": 159,
+"br": false
+},
+{
+"id": "habit",
+"title": "習慣を味方にする",
+"en": "Making habit your friend",
+"src": "W. ジェームズの講義（1899年）の内容をもとに書き下ろし",
+"kind": "講義調",
+"level": "大学入試レベル",
+"intro": "「習慣は意志の力を節約してくれる」という心理学の古典的な考えを、やさしい現代英語にしました。",
+"pron": [
+[
+"wash your face, and get dressed",
+"and は軽く「ン」。get dressed は get の t を飲み込む"
+],
+[
+"just as easily as good ones",
+"as は2つとも弱く、easily と good を強く"
+],
+[
+"it is habit that keeps you going",
+"強調構文。habit に一番強い山を置く"
+]
+],
+"vocab": [
+[
+"a matter of ~",
+"～の問題"
+],
+[
+"automatic",
+"自動的な"
+],
+[
+"require",
+"必要とする"
+],
+[
+"regret",
+"後悔する"
+],
+[
+"willpower",
+"意志の力"
+]
+],
+"pk": [
+0,
+46,
+49,
+30,
+22,
+55,
+28,
+31,
+8,
+0,
+35,
+46,
+21,
+37,
+38,
+29,
+38,
+45,
+44,
+40,
+27,
+38,
+28,
+21,
+1,
+0,
+51,
+37,
+33,
+29,
+28,
+22,
+35,
+29,
+46,
+37,
+58,
+29,
+22,
+19,
+35,
+42,
+40,
+12,
+0,
+44,
+39,
+24,
+27,
+17,
+6,
+0,
+55,
+100,
+33,
+24,
+76,
+32,
+17,
+18,
+43,
+38,
+26,
+20,
+37,
+28,
+41,
+28,
+9,
+0,
+32,
+39,
+30,
+37,
+17,
+30,
+32,
+42,
+29,
+9,
+0,
+40,
+48,
+44,
+50,
+33,
+18,
+40,
+58,
+32,
+26,
+0,
+29,
+43,
+30,
+27,
+49,
+50,
+27,
+31,
+16,
+0,
+10,
+46,
+27,
+30,
+40,
+38,
+33,
+23,
+32,
+19,
+8,
+48,
+53,
+41,
+36,
+29,
+8,
+0,
+51,
+42,
+20,
+45,
+49,
+26,
+32,
+33,
+30,
+26,
+23,
+13,
+0,
+44,
+41,
+37,
+26,
+45,
+43,
+27,
+26,
+14,
+42,
+48,
+27,
+38,
+21,
+50,
+31,
+37,
+29,
+28,
+23,
+10,
+0,
+40,
+46,
+34,
+37,
+24,
+13,
+27,
+47,
+39,
+32,
+32,
+37,
+22,
+0,
+0
+],
+"f": "6_habit.mp3",
+"seg": [
+{
+"e": "How much of your day / do you actually decide?",
+"j": "一日のうち、自分で実際に決めていることはどれくらいあるでしょうか。",
+"s": 0.3,
+"t": 2.694
+},
+{
+"e": "You get up, wash your face, and get dressed / without thinking about any of it.",
+"j": "起きて、顔を洗い、服を着る。そのどれについても考えたりしません。",
+"s": 3.294,
+"t": 7.639
+},
+{
+"e": "The psychologist William James / believed that almost everything we do / is a matter of habit, / and he thought this was good news.",
+"j": "心理学者ウィリアム・ジェームズは、私たちの行動のほとんどすべてが習慣によるものだと考え、しかもそれを良いことだと思っていました。",
+"s": 8.239,
+"t": 15.811
+},
+{
+"e": "Every action that becomes automatic / leaves the mind free / for more important work.",
+"j": "ある行動が自動的になるたびに、頭はもっと重要な仕事のために自由になります。",
+"s": 16.411,
+"t": 21.566
+},
+{
+"e": "Now imagine someone / who has no habits at all.",
+"j": "では、習慣をまったく持たない人を想像してみてください。",
+"s": 22.166,
+"t": 25.055
+},
+{
+"e": "When to get up, / what to drink, / when to start working: / each of these would require a fresh decision.",
+"j": "いつ起きるか、何を飲むか、いつ仕事を始めるか。その一つ一つに新たな決断が必要になります。",
+"s": 25.655,
+"t": 31.742
+},
+{
+"e": "Such a person would spend half the day / making choices, / and the other half / regretting them.",
+"j": "そんな人は、一日の半分を選ぶことに、残りの半分を後悔することに費やすでしょう。",
+"s": 32.342,
+"t": 37.318
+},
+{
+"e": "Of course, / bad habits form / just as easily as good ones.",
+"j": "もちろん、悪い習慣も良い習慣と同じくらい簡単に身につきます。",
+"s": 37.918,
+"t": 41.426
+},
+{
+"e": "That is why James advised his listeners / to build useful habits / as early in life as possible.",
+"j": "だからこそジェームズは聴衆に、役に立つ習慣をできるだけ人生の早いうちに作るよう勧めたのです。",
+"s": 42.026,
+"t": 48.298
+},
+{
+"e": "Willpower may help you begin, / but it is habit / that keeps you going.",
+"j": "意志の力は始める助けになるかもしれません。しかし、続けさせてくれるのは習慣なのです。",
+"s": 48.898,
+"t": 52.885
+}
+],
+"d": 53.5,
+"w": 144,
+"br": false
+}
+]</script>
+<script>
+{
+const D=JSON.parse(document.getElementById('data').textContent),$=i=>document.getElementById(i),au=$('au');
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let P=D[0],cur=0,rate=1,loop=false,gap=false,hideE=false,hideJ=true,wait=0,step=0;
+const S=[
+ ['1 まず聞く',{hideE:1,hideJ:1,gap:0,rate:1},'英文を見ずに通しで1〜2回。だいたいの話の流れをつかみます。'],
+ ['2 意味を確認',{hideE:0,hideJ:0,gap:0,rate:1},'英文と和訳を見比べ、構文と語句の疑問をなくします。'],
+ ['3 まねる',{hideE:0,hideJ:1,gap:1,rate:.85},'1文ごとに間があきます。区切り（/）を意識して、聞いた通りに言います。'],
+ ['4 重ねる',{hideE:0,hideJ:1,gap:0,rate:.85},'英文を見ながら、音声にぴったり重ねて読みます。慣れたら等速に。'],
+ ['5 シャドーイング',{hideE:1,hideJ:1,gap:0,rate:1},'英文を隠し、音声の少し後ろを影のように追いかけます。詰まる文は1文リピートで。']];
+const R=[.7,.85,1,1.15,1.3];
+S.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s[0];b.onclick=()=>{step=i;({rate}=s[1]);hideE=!!s[1].hideE;hideJ=!!s[1].hideJ;gap=!!s[1].gap;loop=false;ui()};$('steps').append(b)});
+R.forEach(r=>{const b=document.createElement('button');b.textContent=r+'倍';b.dataset.r=r;b.onclick=()=>{rate=r;ui()};$('rates').append(b)});
+[['英文を隠す',()=>hideE=!hideE],['和訳を出す',()=>hideJ=!hideJ],['1文ごとに間をあける',()=>gap=!gap]].forEach(o=>{const b=document.createElement('button');b.textContent=o[0];b.onclick=()=>{o[1]();ui()};$('opts').append(b)});
+const T=[];D.forEach((p,i)=>{const b=document.createElement('button');b.textContent=(i+1)+'. '+p.title;b.onclick=()=>load(i);T.push(b);$(p.d>120?'tabL':'tabS').append(b)});
+const press=(b,v)=>b.setAttribute('aria-pressed',!!v);
+function ui(){
+ au.playbackRate=au.defaultPlaybackRate=rate;
+ $('segs').className=(hideE?'hideE ':'')+(hideJ?'hideJ':'');
+ [...$('steps').querySelectorAll('button')].forEach((b,i)=>press(b,i===step));$('tip').textContent=S[step][2];
+ [...$('rates').querySelectorAll('button')].forEach(b=>press(b,+b.dataset.r===rate));
+ const o=$('opts').querySelectorAll('button');press(o[0],hideE);press(o[1],!hideJ);press(o[2],gap);press($('loop'),loop);
+ $('play').textContent=wait?'あなたの番':au.paused?'再生':'一時停止';
+}
+function mark(scroll){
+ [...$('segs').children].forEach((l,i)=>l.classList.toggle('on',i===cur));
+ if(scroll){const r=$('segs').children[cur].getBoundingClientRect();if(r.top<0||r.bottom>innerHeight-90)$('segs').children[cur].scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+}
+const go=()=>{const q=au.play();if(q)q.catch(()=>ui())};
+function stopWait(){clearTimeout(wait);wait=0}
+function seek(i,play){stopWait();cur=Math.max(0,Math.min(P.seg.length-1,i));au.currentTime=Math.max(0,P.seg[cur].s-.05);mark(play);if(play)go();ui()}
+function load(i){
+ stopWait();au.pause();P=D[i];cur=0;au.src=P.f;
+ T.forEach((b,k)=>press(b,k===i));
+ $('en').textContent=P.en;
+ $('meta').textContent=[P.level,P.src,P.w+'語',Math.floor(P.d/60)+'分'+String(Math.round(P.d%60)).padStart(2,'0')+'秒',P.br?'英音':'米音'].join('　');
+ $('intro').textContent=P.intro;
+ $('wave').innerHTML=P.pk.map(v=>`<i style="height:${Math.max(4,v)}%"></i>`).join('');
+ $('segs').innerHTML=P.seg.map((s,n)=>`<li data-n="${n+1}">${s.h?`<div class="h">${esc(s.h)}</div>`:""}<div class="e" lang="en"><span>${esc(s.e).replace(/ \/ /g,' <s>/</s> ').replace(/ --/g,' —')}</span></div><div class="j">${esc(s.j)}</div></li>`).join('');
+ const nt=a=>a.map(x=>`<dt lang="en">${esc(x[0])}</dt><dd>${esc(x[1])}</dd>`).join('');
+ $('pron').innerHTML=nt(P.pron);$('vocab').innerHTML=nt(P.vocab);
+ mark();ui();
+}
+$('segs').onclick=e=>{const l=e.target.closest('li');if(l)seek([...$('segs').children].indexOf(l),true)};
+$('wave').onclick=e=>{const r=$('wave').getBoundingClientRect(),t=(e.clientX-r.left)/r.width*P.d;let i=P.seg.findIndex(s=>t<s.t);seek(i<0?P.seg.length-1:i,true)};
+$('prev').onclick=()=>seek(cur-1,true);$('next').onclick=()=>seek(cur+1,true);
+$('loop').onclick=()=>{loop=!loop;ui()};
+$('play').onclick=()=>{if(wait){stopWait();ui()}else if(!au.paused)au.pause();else{if(au.ended||au.currentTime>=P.d-.3){seek(0,true)}else go()}};
+au.onplay=au.onpause=au.onended=()=>ui();
+setInterval(()=>{
+ const t=au.currentTime,n=P.pk.length,b=$('wave').children,s=P.seg[cur];
+ for(let i=0;i<n;i++){const x=(i+.5)/n*P.d;b[i].className=x>=s.s&&x<=s.t?'c':x<t?'p':''}
+ if(au.paused||wait)return;
+ if(t>=s.t+.05){
+  const last=cur===P.seg.length-1,nx=loop?cur:cur+1;
+  if(gap){if(last&&!loop){au.pause();return}
+   au.pause();wait=setTimeout(()=>{wait=0;seek(nx,true)},(s.t-s.s)/rate*1150+300);ui()}
+  else if(loop)seek(cur,true);
+  else if(!last&&t>=P.seg[nx].s-.05){cur=nx;mark(true)}
+ }
+},50);
+load(0);S[0]&&(hideE=false);step=1;hideJ=false;ui();
+}
+</script></body></html>
