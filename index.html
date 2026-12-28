@@ -3854,7 +3854,7 @@ $('kfile').onchange=async()=>{
   try{const b=await f.arrayBuffer();await tx('audio','readwrite',s=>s.put(b,'kt:lis_'+k+'_'+(au?'音声':'スクリプト'+(pt?'@'+pt[1]:''))));ok++;if(!au)delete kTexts[k];first||=k}catch{full=true;bad.push(f.name)}}
  await kScan();const has=kList.includes(first);if(has)await kYear(first);
  const msg=(ok?ok+'件を端末に保存しました。':'')+(ok&&!has?'続けて、この年度の音声も選んでください。':'')+(full?'空き容量不足で保存できなかったものがあります。':'')+(bad.length?'読み込めなかったファイル：'+bad.slice(0,3).join('、')+'。名前に年度を入れてください（例：2026_英語リスニング_本試験_音声.mp3、2026_英語リスニング_本試験_スクリプト.pdf）':'');
- $('kmsg').textContent=msg;
+ $('kmsg').textContent=msg+(has&&$('kmsg').textContent?' '+$('kmsg').textContent:'');
 };
 addEventListener('focus',()=>{if(!P.kt)kScan()});
 
