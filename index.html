@@ -48,8 +48,8 @@ div.tabs{align-items:center;display:flex;gap:8px;overflow-x:auto;padding:12px 2p
 <main data-view="play"><div class="w ctl"><div class="row" id="steps"><b>練習ステップ（押すと下の設定が切り替わります）</b></div><p id="tip"></p>
 <div class="row" id="rates"><b>速さ</b></div>
 <div class="row" id="opts"><b>表示とくり返し</b></div>
-<section id="kbox" class="card" style="margin:0 0 22px" hidden><h2>スクリプト</h2><div id="ktext" lang="en"></div><textarea id="kedit" rows="10" lang="en" aria-label="スクリプト" hidden></textarea><div class="row"><button id="ke">スクリプトを直す・貼り付ける</button><button id="kr" hidden>PDFから読み直す</button></div>
-<label for="kgap">音声の区切り方</label><select id="kgap"><option value=".28">細かく（短い息つぎで区切る）</option><option value=".45" selected>ふつう</option><option value=".9">大きく（話の切れ目だけ）</option></select></section><p id="jall" class="j" hidden></p><ol id="segs"></ol>
+<section id="kbox" class="card" style="margin:0 0 22px" hidden><h2>スクリプト</h2><div id="ktext" lang="en"></div><textarea id="kedit" rows="10" lang="en" aria-label="スクリプト" hidden></textarea><div class="row"><button id="ke">スクリプトを直す・貼り付ける</button><button id="kr" hidden>PDFから読み直す</button><button id="ksync">文の頭をタップして合わせる</button></div>
+<label for="kgap">音声の区切り方</label><select id="kgap"><option value="s">スクリプトの文ごと（英文を表示）</option><option value=".28">細かく（短い息つぎで区切る）</option><option value=".45">ふつう</option><option value=".9">大きく（話の切れ目だけ）</option></select></section><p id="jall" class="j" hidden></p><ol id="segs"></ol>
 <form id="done" class="card"><h2>練習を記録する</h2><p>手応えを選ぶと、日付と練習ステップも一緒に残ります。</p>
 <label for="memo">メモ（なくてもOK）</label><input id="memo" maxlength="200" placeholder="例：3文目でいつも遅れる" autocomplete="off">
 <div class="row"><button type="submit" value="3">すらすら言えた</button><button type="submit" value="2">まあまあ</button><button type="submit" value="1">まだ難しい</button></div><p id="dmsg" role="status"></p></form></div>
@@ -3720,7 +3720,7 @@ $('tap').onclick=()=>{if(!sync)return;sync.push(Math.max(0,au.currentTime-.15));
 $('sx').onclick=()=>endSync();
 function endSync(ok){
  if(!sync)return;const a=sync;sync=null;au.pause();bars();
- if(ok&&a.length===P.seg.length){P.seg.forEach((s,i)=>{s.s=a[i];s.t=Math.max(a[i]+.2,(i<a.length-1?a[i+1]:P.d)-.1)});tx('items','readwrite',s=>s.put(P)).then(()=>$('intro').textContent='タイミングを保存しました。').catch(()=>$('intro').textContent='タイミングを保存できませんでした。')}
+ if(ok&&a.length===P.seg.length){P.seg.forEach((s,i)=>{s.s=a[i];s.t=Math.max(a[i]+.2,(i<a.length-1?a[i+1]:P.d)-.1)});(P.kt?tx('audio','readwrite',s=>s.put(kNow.tm=P.seg.map(x=>[x.s,x.t]),'kts:'+P.id)):tx('items','readwrite',s=>s.put(P))).then(()=>$('intro').textContent='タイミングを保存しました。').catch(()=>$('intro').textContent='タイミングを保存できませんでした。')}
  else $('intro').textContent='タイミング合わせを途中で終えました。前の設定のままです。';
  cur=0;mark();ui();
 }
@@ -3778,12 +3778,43 @@ function wav(x,sr){const v=new DataView(new ArrayBuffer(44+x.length*2)),w=(o,s)=
  w(0,'RIFF');v.setUint32(4,36+x.length*2,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,x.length*2,true);
  for(let i=0;i<x.length;i++)v.setInt16(44+i*2,Math.max(-1,Math.min(1,x[i]))*32767,true);return new Blob([v],{type:'audio/wav'})}
 /* 無音の長さで区切る */
-function phrases(x,sr,gap){
+function phrases(x,sr,gap,raw){
  const k=Math.floor(sr*.02),n=Math.floor(x.length/k),r=new Float32Array(n);for(let i=0;i<n;i++){let s=0;for(let j=i*k;j<(i+1)*k;j++)s+=x[j]*x[j];r[i]=Math.sqrt(s/k)}
  const top=[...r].sort((a,b)=>a-b)[Math.floor(n*.95)]||0,th=Math.max(.0015,top*.07),G=Math.round(gap/.02),o=[];
  let a=-1,q=0;for(let i=0;i<=n;i++){if(i<n&&r[i]>th){if(a<0)a=i;q=0}else if(a>=0&&(++q>=G||i===n)){o.push([a*.02,(i-q+1)*.02]);a=-1;q=0}}
- const m=[];o.forEach(s=>{const l=m[m.length-1];if(l&&(s[1]-s[0]<.4||l[1]-l[0]<.4)&&s[0]-l[1]<1)l[1]=s[1];else m.push(s)});
+ const m=[];o.forEach(s=>{const l=m[m.length-1];if(l&&(s[1]-s[0]<(raw?.12:.4)||l[1]-l[0]<(raw?.12:.4))&&s[0]-l[1]<1)l[1]=s[1];else m.push(s)});
  const d=x.length/sr,z=m.filter(s=>s[1]-s[0]>.25).map(([s,t])=>[Math.max(0,s-.06),Math.min(d,t+.1)]);return z.length?z:[[0,d]];
+}
+/* スクリプトから、読まれる英文だけを取り出す */
+function kLines(t){
+ t=t.replace(/問\s*\d+\s*(?:[〜~\-–]\s*(?:問\s*)?\d+)?/g,'\n\n').replace(/[‘’]/g,"'").replace(/[“”]/g,'"');
+ t=t.split('\n').map(l=>/[ぁ-んァ-ヶ一-龠]/.test(l)?l.replace(/[^\x20-\x7e]+/g,'\n\n'):l).join('\n').replace(/\*\d*/g,' ');
+ t=t.replace(/(^|\n)\s*(?:[A-Z]|Man|Woman|Boy|Girl|Speaker ?\d?|[A-Z][a-z]{1,11}(?: \d)?)\s*:\s*/g,'\n\n');
+ return sents(t.replace(/\n\s*[-–]?\s*\d{1,3}\s*[-–]?\s*(?=\n)/g,'\n')).filter(s=>/[A-Za-z]{2,}/.test(s)&&words(s)>0&&!/^\(?[A-Z\d]\)?\.?$/.test(s));
+}
+/* 文の長さと無音の位置から、各文が音声のどこかを推定する（2回読みなら1回目に合わせる） */
+function align(ls,ph){
+ const S=ls.length,N=ph.length;if(!S||!N)return null;
+ const L=ls.map(s=>plain(s).length+3),sp=[0];ph.forEach(p=>sp.push(sp[sp.length-1]+p[1]-p[0]));
+ const g=ph.map((p,i)=>i?p[0]-ph[i-1][1]:1);let best=null;
+ for(let v=9;v<=19;v+=1){
+  /* f[i][j]: 文 i 個と音 j 個を使い終えた費用。最後は使った音で終わる */
+  const f=Array.from({length:S+1},()=>new Float64Array(N+1).fill(1e9)),bk=Array.from({length:S+1},()=>Array(N+1).fill(null));
+  for(let i=0;i<S;i++){
+   const st=new Float64Array(N+1).fill(1e9),from=new Int32Array(N+1).fill(-1);
+   if(!i){for(let j=0;j<N;j++){st[j]=j?.25+.012*(ph[j][0]-ph[0][0]):0;from[j]=0}}
+   else for(let j=0;j<=N;j++)for(let k=Math.max(0,j-8);k<=j;k++){if(f[i][k]>=1e9)continue;const c=f[i][k]+(j>k?.7+.06*(sp[j]-sp[k]):0);if(c<st[j]){st[j]=c;from[j]=k}}
+   for(let j=0;j<N;j++){if(st[j]>=1e9)continue;let inner=0;
+    for(let e=j+1;e<=Math.min(N,j+16);e++){
+     if(e-1>j)inner+=Math.max(0,g[e-1]-.3)*.5;const d=sp[e]-sp[j];let l=0;
+     for(let q=1;q<=3&&i+q<=S;q++){l+=L[i+q-1];const x=Math.log(d*v/l);if(x>1.2)continue;if(x<-1.2)break;
+      const c=st[j]+x*x*(2+Math.min(3,l/40))+inner+(q-1)*.35-Math.min(.5,(e<N?g[e]:.8)*.35);
+      if(c<f[i+q][e]){f[i+q][e]=c;bk[i+q][e]=[i,j,from[j]]}}
+    }}
+  }
+  for(let j=1;j<=N;j++){const c=f[S][j]+(j<N?.1:0);if(c<1e8&&(!best||c<best.c)){const o=Array(S);let i=S,e=j;while(i>0){const[a,b,k]=bk[i][e];let t=ph[b][0];const tot=L.slice(a,i).reduce((x,y)=>x+y,0),span=ph[e-1][1]-t;for(let q=a;q<i;q++){const u=span*L[q]/tot;o[q]=[t,t+u];t+=u}i=a;e=k}best={c,o,v}}}
+ }
+ return best&&{t:best.o,ok:best.c/S<.9};
 }
 const qn=n=>n[1]>n[0]?`問${n[0]}〜${n[1]}`:`問${n[0]}`,ms=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
 async function kYear(k){
@@ -3796,22 +3827,27 @@ async function kYear(k){
  parts.forEach(p=>p.name=p.n?qn(p.n):ms(p.s)+'〜');
  kNow={k,u,m,parts};await kPart(0);
 }
+const kId=(k,p)=>'kt_'+k+'_'+(p.n?p.n[0]:Math.round(p.s));
 async function kPart(i){
  const no=++kNo,{k,u,m,parts}=kNow,p=parts[i];halt();$('kmsg').textContent='音声を準備しています…';
  const cl=slice(u,m,Math.max(0,p.s-.4),p.e);let c=null,why='';
+ const id=kId(k,p),sc=Promise.race([kScript(id,k,p.n),new Promise(o=>setTimeout(()=>o({t:'スクリプトの読み込みに時間がかかっています。問題を選び直すと、もう一度試します。',no:1}),9000))]);
  try{c=await decode(cl.buffer)}catch(x){why=(x&&(x.message||x.name))||'不明'}
- if(no!==kNo)return;kNow.c=c;kNow.cl=cl;kNow.i=i;kShow(true);
+ const T=await sc;if(no!==kNo)return;kNow.T=T;kNow.ls=T.no?[]:kLines(T.t);kNow.tm=await tx('audio','readonly',s=>s.get('kts:'+id)).catch(()=>null);if(no!==kNo)return;kNow.c=c;kNow.cl=cl;kNow.i=i;kShow(true);
  if(!c)$('kmsg').textContent='波形を読み取れなかったため、8秒ごとに区切って再生します。（'+why+'）';
 }
 function kShow(fresh){
  const{k,parts,c,i,cl}=kNow,p=parts[i],d=c?c.x.length/c.sr:p.e-Math.max(0,p.s-.4),n=160,st=c?Math.floor(c.x.length/n):0,v=[];
  if(c)for(let a=0;a<n;a++){let q=0;for(let j=a*st;j<(a+1)*st;j+=6){const z=Math.abs(c.x[j]);if(z>q)q=z}v.push(q)}const mx=Math.max(...v)||1;
+ const ls=kNow.ls,sel=$('kgap').value;let sg=null,al=null;
+ if(sel==='s'&&ls.length){const tm=kNow.tm;if(tm&&tm.length===ls.length)al={t:tm,ok:true,hand:true};else if(c)al=align(ls,phrases(c.x,c.sr,.24,true));if(al)sg=ls.map((e,i)=>({e,s:Math.max(0,al.t[i][0]-.05),t:Math.min(d,al.t[i][1]+.08)}))}
+ if(!sg)sg=(c?phrases(c.x,c.sr,+sel||.45):Array.from({length:Math.max(1,Math.round(d/8))},(_,j)=>[j*8,Math.min(d,j*8+8)]).map((s,j,l)=>j===l.length-1?[s[0],d]:s)).map(([s,t],j)=>({e:'',lab:'フレーズ '+(j+1),at:ms(s)+'〜'+ms(t),s,t}));
  const y=k.slice(0,4)+(k.endsWith('追')?' 追試':'');
- load({id:'kt_'+k+'_'+(p.n?p.n[0]:Math.round(p.s)),kt:k,title:`共テ ${y} ${p.name}`,en:`共通テスト ${y}　${p.name}`,src:(+k.slice(0,4)<2021?'センター試験':'共通テスト')+' 英語リスニング（端末内の音声）',level:'',w:0,d,pk:c?v.map(a=>Math.round(a/mx*100)):Array(n).fill(30),
-  blob:fresh?(kNow.blob=c?wav(c.x,c.sr):new Blob([cl],{type:'audio/mpeg'})):kNow.blob,pron:[],vocab:[],seg:(c?phrases(c.x,c.sr,+$('kgap').value):Array.from({length:Math.max(1,Math.round(d/8))},(_,j,)=>[j*8,Math.min(d,j*8+8)]).map((s,j,l)=>j===l.length-1?[s[0],d]:s)).map(([s,t],j)=>({e:'',lab:'フレーズ '+(j+1),at:ms(s)+'〜'+ms(t),s,t}))});
- $('kmsg').textContent='';
+ load({id:kId(k,p),kt:k,title:`共テ ${y} ${p.name}`,en:`共通テスト ${y}　${p.name}`,src:(+k.slice(0,4)<2021?'センター試験':'共通テスト')+' 英語リスニング（端末内の音声）',level:'',w:0,d,pk:c?v.map(a=>Math.round(a/mx*100)):Array(n).fill(30),
+  blob:fresh?(kNow.blob=c?wav(c.x,c.sr):new Blob([cl],{type:'audio/mpeg'})):kNow.blob,pron:[],vocab:[],seg:sg});
+ $('kmsg').textContent=al&&!al.hand?(al.ok?'文の位置は自動で推定しています。ずれるときは「文の頭をタップして合わせる」で直せます。':'スクリプトと音声がうまく合いませんでした。スクリプトを直すか、「文の頭をタップして合わせる」を使ってください。'):'';
+ $('ksync').hidden=!ls.length;kPaint();
  $('tabQ').querySelectorAll('button').forEach(b=>b.remove());parts.forEach((q,j)=>{const b=el('button',q.name);press(b,j===i);b.onclick=()=>kPart(j);$('tabQ').append(b)});kTabs();{const q=$('tabQ'),b=q.querySelectorAll('button')[i];q.scrollLeft=b.offsetLeft-q.offsetLeft-60}
- if(fresh)kScript();
 }
 $('kgap').onchange=()=>{if(kNow&&P.kt)kShow(false)};
 /* スクリプト: 直した文があればそれを、なければPDFの文字を使う */
@@ -3831,21 +3867,20 @@ function cut(t,n){
  if(!n)return null;const re=/問\s*(\d{1,2})/g,p=[];let m;while(m=re.exec(t))p.push([+m[1],m.index]);
  const a=p.find(x=>x[0]===n[0]);if(!a)return null;const b=p.find(x=>x[1]>a[1]&&x[0]>n[1]);const s=t.slice(a[1],b?b[1]:undefined).trim();return /[A-Za-z]{3}.*[A-Za-z]{3}/s.test(s)?s:null;
 }
-async function kScript(){
- const id=P.id,k=P.kt,n=kNow.parts[kNow.i].n,o=$('ktext');$('kedit').hidden=true;o.hidden=false;$('ke').textContent='スクリプトを直す・貼り付ける';$('kr').hidden=true;
- const say=(t,no)=>{if(P.id!==id)return;o.textContent=t;o.className=no?'no':'';o.scrollTop=0};
- say('読み込んでいます…',true);
- const mine=await tx('audio','readonly',s=>s.get('ktx:'+id)).catch(()=>null);
- if(mine){say(mine);if(P.id===id)$('kr').hidden=false;return}
- try{const t=await pdfText(k);if(t===null)say('スクリプトPDFがまだありません。「＋ 音声を読み込む」からPDFも選べます。文を貼り付けてもOKです。',true);
-  else if((t.match(/[A-Za-z]{3,}/g)||[]).length<20)say('このPDFは画像になっていて、文字を取り出せませんでした。下のボタンから文を貼り付けてください。',true);
-  else{const c=cut(t,n);say(c||t)}}
- catch{say('スクリプトPDFを読み込めませんでした。通信を確認してもう一度開くか、文を貼り付けてください。',true)}
+async function kScript(id,k,n){
+ const mine=await tx('audio','readonly',s=>s.get('ktx:'+id)).catch(()=>null);if(mine)return{t:mine,mine:1};
+ try{const t=await pdfText(k);if(t===null)return{t:'スクリプトPDFがまだありません。「＋ 音声を読み込む」からPDFも選べます。文を貼り付けてもOKです。',no:1};
+  if((t.match(/[A-Za-z]{3,}/g)||[]).length<20)return{t:'このPDFは画像になっていて、文字を取り出せませんでした。下のボタンから文を貼り付けてください。',no:1};
+  const c=cut(t,n);return c?{t:c}:{t:'この問題の場所をスクリプトから見つけられませんでした。下のボタンで開くと全文が出るので、この問題の英文だけを残して保存してください。',no:1,all:t}}
+ catch{return{t:'スクリプトPDFを読み込めませんでした。通信を確認してもう一度開くか、文を貼り付けてください。',no:1}}
 }
+function kPaint(){const o=$('ktext'),T=kNow.T;o.textContent=T.t;o.className=T.no?'no':'';o.scrollTop=0;o.hidden=false;$('kedit').hidden=true;$('ke').textContent='スクリプトを直す・貼り付ける';$('kr').hidden=!T.mine}
+async function kReload(){const id=P.id,n=kNow.parts[kNow.i].n;await tx('audio','readwrite',s=>s.delete('kts:'+id)).catch(()=>{});kNow.tm=null;kNow.T=await kScript(id,P.kt,n);if(P.id!==id)return;kNow.ls=kNow.T.no?[]:kLines(kNow.T.t);$('kgap').value='s';kShow(false)}
 $('ke').onclick=async()=>{const e=$('kedit'),o=$('ktext');
- if(e.hidden){e.value=o.className==='no'?'':o.textContent;e.hidden=false;o.hidden=true;$('ke').textContent='スクリプトを保存';e.focus();return}
- const v=e.value.trim();try{await tx('audio','readwrite',s=>v?s.put(v,'ktx:'+P.id):s.delete('ktx:'+P.id));kScript()}catch{$('ke').textContent='保存できませんでした。もう一度押す'}};
-$('kr').onclick=async()=>{await tx('audio','readwrite',s=>s.delete('ktx:'+P.id)).catch(()=>{});kScript()};
+ if(e.hidden){e.value=kNow.T.no?(kNow.T.all||''):o.textContent;e.hidden=false;o.hidden=true;$('ke').textContent='スクリプトを保存';e.focus();return}
+ const v=e.value.trim();try{await tx('audio','readwrite',s=>v?s.put(v,'ktx:'+P.id):s.delete('ktx:'+P.id));await kReload()}catch{$('ke').textContent='保存できませんでした。もう一度押す'}};
+$('kr').onclick=async()=>{await tx('audio','readwrite',s=>s.delete('ktx:'+P.id)).catch(()=>{});kReload()};
+$('ksync').onclick=()=>{if(P.seg[0].lab){$('kgap').value='s';kShow(false)}if(!P.seg[0].lab){scrollTo({top:$('segs').getBoundingClientRect().top+scrollY-120});$('sync').onclick()}};
 $('kfile').onchange=async()=>{
  const fs=[...$('kfile').files];$('kfile').value='';if(!fs.length)return;const bad=[];let ok=0,first='',full=false;$('kmsg').textContent='読み込んでいます…';navigator.storage?.persist?.().catch(()=>{});
  for(const f of fs){const n=f.name.normalize('NFKC'),y=n.match(/20\d\d/),au=/\.mp3$/i.test(n),pdf=/\.pdf$/i.test(n),pt=n.match(/第(\d)問/);
@@ -3877,7 +3912,7 @@ $('imp').onchange=async()=>{
  catch{$('bmsg').textContent='このファイルは読み込めませんでした。「ファイルに保存」で作ったファイルを選んでください。'}};
 
 /* 古い版が端末に残っていたら知らせる。直したら VER を増やす */
-const VER=5;$('ver').textContent='版：'+VER;
+const VER=6;$('ver').textContent='版：'+VER;
 let vAt=0;
 async function vCheck(){if(Date.now()-vAt<6e4)return;vAt=Date.now();
  try{const t=await(await fetch('version.json?t='+Date.now(),{cache:'no-store'})).json();if(t.v>VER){$('upd').hidden=false;$('upd').onclick=()=>{location.href=location.pathname+'?v='+t.v}}}catch{}}
