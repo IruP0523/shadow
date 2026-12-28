@@ -29,7 +29,7 @@ div.tabs{align-items:center;display:flex;gap:8px;overflow-x:auto;padding:12px 2p
 #wave{display:flex;align-items:center;gap:1px;height:110px;margin-top:12px;cursor:pointer;touch-action:manipulation}
 #wave i{flex:1;background:var(--ink);opacity:.35;border-radius:1px}#wave i.c{opacity:1;background:var(--hot)}#wave i.p{opacity:1}
 </style>
-<div class="top"><div class="w"><div class="hd"><h1>シャドーイング教材</h1><nav aria-label="画面"><button data-v="play">練習</button><button data-v="log">記録</button><button data-v="add">教材を追加</button></nav></div><div data-view="play"><div id="tabL" class="tabs" role="group" aria-label="長文"><b>長文</b></div><div id="tabS" class="tabs" role="group" aria-label="短文"><b>短文</b></div><div id="tabU" class="tabs" role="group" aria-label="自分の教材"><b>自分</b></div>
+<div class="top"><div class="w"><button id="upd" class="pri" style="display:block;width:100%;margin-bottom:14px;background:var(--hot);color:var(--on);border:0" hidden>新しい版があります。ここを押して更新</button><div class="hd"><h1>シャドーイング教材</h1><nav aria-label="画面"><button data-v="play">練習</button><button data-v="log">記録</button><button data-v="add">教材を追加</button></nav></div><div data-view="play"><div id="tabL" class="tabs" role="group" aria-label="長文"><b>長文</b></div><div id="tabS" class="tabs" role="group" aria-label="短文"><b>短文</b></div><div id="tabU" class="tabs" role="group" aria-label="自分の教材"><b>自分</b></div>
 <div id="tabK" class="tabs" role="group" aria-label="共通テスト"><b>共テ</b></div><div id="tabQ" class="tabs" role="group" aria-label="共通テストの問題" hidden><b>問題</b></div><p id="kmsg" role="status"></p><input id="kfile" type="file" multiple accept="audio/*,.mp3,application/pdf,.pdf" hidden>
 <div id="en" lang="en"></div><p id="meta"></p><p id="intro"></p><div id="mine" class="row" hidden><button id="sync">文のタイミングを合わせる</button><button id="edit">編集</button><button id="del">削除</button></div><div id="wave" aria-hidden="true"></div></div></div></div>
 <style>
@@ -79,7 +79,7 @@ dl{margin:0}dt{font-weight:800;font-size:17px;border-top:1px solid var(--line);p
 .bar button[aria-pressed=true]{background:var(--bg);color:var(--ink)}
 </style>
 <div class="w notes"><section><h2>声に出すときのコツ</h2><dl id="pron"></dl></section><section><h2>おさえる語句</h2><dl id="vocab"></dl></section></div>
-<div class="w foot">1〜10について：英文はすべてこの教材のために書いたものです。3はケインズ、4はミル、6はW. ジェームズの議論をもとに、現代の例を加えてやさしく書き直しています。音声はAIによる合成音声、和訳は学習用の訳です。</div>
+<div class="w foot"><span id="ver"></span><br>1〜10について：英文はすべてこの教材のために書いたものです。3はケインズ、4はミル、6はW. ジェームズの議論をもとに、現代の例を加えてやさしく書き直しています。音声はAIによる合成音声、和訳は学習用の訳です。</div>
 </main>
 <section class="w view" data-view="log" hidden><h2>練習の記録</h2><div class="stat" id="stat"></div>
 <b>この28日間の練習時間</b><div id="days" role="img"></div><div class="ax"><span id="d0"></span><span id="dm"></span><span>今日</span></div>
@@ -3875,6 +3875,13 @@ $('imp').onchange=async()=>{
   for(const k in x.log.time)for(const i in x.log.time[k]){const d=log.time[k]||={};d[i]=Math.max(d[i]||0,+x.log.time[k][i]||0)}
   saveLog();U=await tx('items','readonly',s=>s.getAll());tabs();drawLog();$('bmsg').textContent='記録と教材を戻しました。'}
  catch{$('bmsg').textContent='このファイルは読み込めませんでした。「ファイルに保存」で作ったファイルを選んでください。'}};
+
+/* 古い版が端末に残っていたら知らせる。直したら VER を増やす */
+const VER=5;$('ver').textContent='版：'+VER;
+let vAt=0;
+async function vCheck(){if(Date.now()-vAt<6e4)return;vAt=Date.now();
+ try{const t=await(await fetch('version.json?t='+Date.now(),{cache:'no-store'})).json();if(t.v>VER){$('upd').hidden=false;$('upd').onclick=()=>{location.href=location.pathname+'?v='+t.v}}}catch{}}
+vCheck();document.addEventListener('visibilitychange',()=>{if(!document.hidden)vCheck()});
 
 /* 画面の切り替え */
 function show(v,form){
